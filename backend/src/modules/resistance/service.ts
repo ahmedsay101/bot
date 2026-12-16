@@ -15,6 +15,13 @@ import type {
 
 const log = createContextLogger('ResistanceDetectionService');
 
+/** Structural delegate — avoids PrismaClient generic dropping model getters. */
+interface DrsExclusionDelegate {
+  findMany(args?: { where?: { symbol?: string } }): Promise<ResistanceExclusionMatch[]>;
+}
+
+type PrismaWithDrsExclusion = PrismaClient & { drsExclusion: DrsExclusionDelegate };
+
 export interface ResistanceDetectionServiceDeps {
   binance: BinanceClient;
   db?: PrismaClient;
@@ -35,7 +42,7 @@ export class ResistanceDetectionService {
   async loadExclusions(symbol?: string): Promise<ResistanceExclusionMatch[]> {
     if (this.deps.db == null) return [];
     try {
-      const rows = await this.deps.db.drsExclusion.findMany({
+      const rows = await (this.deps.db as PrismaWithDrsExclusion).drsExclusion.findMany({
         where: symbol != null ? { symbol: symbol.toUpperCase() } : undefined,
       });
       return rows.map((r) => ({
