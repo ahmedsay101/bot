@@ -111,8 +111,8 @@ function fromBinanceType(type: string | undefined): OrderType {
 }
 
 function resolvePositionSide(req: OrderRequest, hedgeMode: boolean): PositionSide {
-  if (req.positionSide != null) return req.positionSide;
   if (!hedgeMode) return 'BOTH';
+  if (req.positionSide != null) return req.positionSide;
   // V2: role SHORT → SHORT; LONG / legacy HEDGE → LONG
   return req.role === 'SHORT' ? 'SHORT' : 'LONG';
 }
@@ -140,7 +140,20 @@ export class BinanceClient {
     } catch (err) {
       log.warn('Could not enable hedge mode on init (may already be set)', { error: String(err) });
     }
+    try {
+      await this.syncPositionMode();
+    } catch (err) {
+      log.warn('Could not read position mode; keeping last known value', { error: String(err), hedgeMode: this.hedgeMode });
+    }
     log.info('BinanceClient initialized', { baseUrl: this.baseUrl, hedgeMode: this.hedgeMode });
+  }
+
+  /** GET /fapi/v1/positionSide/dual — actual account mode, not the last requested value. */
+  async syncPositionMode(): Promise<boolean> {
+    const res = await this.signedRequest<{ dualSidePosition: boolean | string }>('GET', '/positionSide/dual');
+    const dual = res.dualSidePosition === true || String(res.dualSidePosition) === 'true';
+    this.hedgeMode = dual;
+    return dual;
   }
 
   private async syncServerTime(): Promise<void> {
@@ -281,15 +294,23 @@ export class BinanceClient {
    * Futures klines: GET /fapi/v1/klines
    * Last candle is open (isClosed=false) when its closeTime is still in the future.
    */
-  async getKlines(symbol: string, interval: string, limit = 100): Promise<Candle[]> {
+  async getKlines(
+    symbol: string,
+    interval: string,
+    limit = 100,
+    extra?: { startTime?: number; endTime?: number },
+  ): Promise<Candle[]> {
     const capped = Math.min(Math.max(1, limit), 1500);
-    const rows = await this.publicGet<
-      Array<[number, string, string, string, string, string, number, string, number, string, string, string]>
-    >('/klines', {
+    const q: Record<string, string> = {
       symbol,
       interval,
       limit: String(capped),
-    });
+    };
+    if (extra?.startTime != null) q.startTime = String(extra.startTime);
+    if (extra?.endTime != null) q.endTime = String(extra.endTime);
+    const rows = await this.publicGet<
+      Array<[number, string, string, string, string, string, number, string, number, string, string, string]>
+    >('/klines', q);
 
     const now = Date.now();
     return rows.map((r, i) => {
@@ -356,6 +377,36 @@ export class BinanceClient {
         this.hedgeMode = enabled;
         return;
       }
+      throw err;
+    }
+  }
+
+  /** POST /fapi/v1/order/test — validates params, does not submit. */
+  async testOrder(req: OrderRequest): Promise<void> {
+    const binanceType = toBinanceType(req.type);
+    const positionSide = resolvePositionSide(req, this.hedgeMode);
+    const params: Record<string, string | number | boolean> = {
+      symbol: req.symbol,
+      side: req.side,
+      type: binanceType,
+      quantity: req.quantity,
+      newClientOrderId: req.clientOrderId,
+      positionSide,
+    };
+    if (req.price != null) params.price = req.price;
+    if (binanceType === 'LIMIT') params.timeInForce = 'GTC';
+    if (req.reduceOnly === true && !this.hedgeMode) params.reduceOnly = true;
+    await this.signedRequest<unknown>('POST', '/order/test', params);
+  }
+
+  async queryOrder(symbol: string, clientOrderId: string): Promise<BinanceOrderResponse | null> {
+    try {
+      return await this.signedRequest<BinanceOrderResponse>('GET', '/order', {
+        symbol,
+        origClientOrderId: clientOrderId,
+      });
+    } catch (err) {
+      if (err instanceof BinanceApiError && (err.code === -2013 || err.code === -2011)) return null;
       throw err;
     }
   }

@@ -17,6 +17,9 @@ export interface ResetTradingDataResult {
  * Wipe all trading history so the next boot starts fresh.
  * Keeps Configuration (boot re-syncs it from env).
  * Resets testing AccountLedger to TESTING_BASE_EQUITY and clears GlobalStatistics.
+ *
+ * Does NOT delete DrsExclusion rows — permanent resistance exclusions must survive
+ * RESET_DB_ON_START, restarts, and algorithm updates.
  */
 export async function resetTradingData(db: PrismaClient): Promise<ResetTradingDataResult> {
   // Children first (FK → Trader)

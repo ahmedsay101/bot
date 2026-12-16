@@ -13,11 +13,15 @@ import { createPositionsRouter, createTradesRouter } from './api/routes/position
 import { createStatisticsRouter } from './api/routes/statistics';
 import { createSystemRouter } from './api/routes/system';
 import { createConfigRouter } from './api/routes/config';
+import { createResistanceRouter } from './api/routes/resistance';
+import { createDrsRouter } from './api/routes/drs';
 import { errorHandler, notFoundHandler } from './api/middleware/error';
 import type { TraderManager } from './modules/trader-manager/TraderManager';
 import type { StatisticsService } from './modules/statistics/StatisticsService';
 import type { BinanceClient } from './modules/binance/client';
 import type { WebSocketManager } from './modules/websocket/manager';
+import type { DailyResistanceShortEngine } from './modules/drs/engine';
+import { ResistanceDetectionService } from './modules/resistance/service';
 import { createContextLogger } from './modules/logger';
 
 const log = createContextLogger('App');
@@ -28,6 +32,7 @@ export function createApp(
   statisticsService: StatisticsService,
   binanceClient: BinanceClient,
   wsManager: WebSocketManager,
+  drsEngine?: DailyResistanceShortEngine,
 ): ReturnType<typeof createServer> {
   const app = express();
 
@@ -52,6 +57,11 @@ export function createApp(
   app.use('/api/statistics', createStatisticsRouter(statisticsService, traderManager));
   app.use('/api/system', createSystemRouter(db, binanceClient, wsManager));
   app.use('/api/config', createConfigRouter(db, traderManager));
+  if (drsEngine != null) {
+    const detector = new ResistanceDetectionService({ binance: binanceClient, db });
+    app.use('/api/resistance', createResistanceRouter(detector, drsEngine));
+    app.use('/api/drs', createDrsRouter(drsEngine));
+  }
 
   // Error handling
   app.use(notFoundHandler);
@@ -72,6 +82,10 @@ export function createApp(
     };
 
     traderManager.on('traderEvent', pushUpdate);
+    const pushDrs = (event: unknown): void => {
+      if (ws.readyState === ws.OPEN) ws.send(JSON.stringify(event));
+    };
+    drsEngine?.on('drsEvent', pushDrs);
 
     // Immediate full state — no waiting for the 1s timer
     try {
@@ -83,6 +97,7 @@ export function createApp(
 
     ws.on('close', () => {
       traderManager.off('traderEvent', pushUpdate);
+      drsEngine?.off('drsEvent', pushDrs);
       log.debug('Dashboard WebSocket disconnected');
     });
 

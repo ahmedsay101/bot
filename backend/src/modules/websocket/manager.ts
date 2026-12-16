@@ -3,7 +3,8 @@ import { EventEmitter } from 'events';
 import { config } from '../../config';
 import { createContextLogger } from '../logger';
 import { sleep } from '../utils/retry';
-import type { PriceUpdate, OrderUpdate, AccountUpdate } from '../../types';
+import type { PriceUpdate, OrderUpdate, AccountUpdate, KlineUpdate } from '../../types';
+import { parseFuturesTickerArray } from '../drs/ranking';
 
 const log = createContextLogger('WebSocketManager');
 
@@ -49,6 +50,21 @@ export class WebSocketManager extends EventEmitter {
     log.info(`Subscribed to ${symbols.length} mark price streams`);
   }
 
+  /** All-market 24h ticker array — live top-gainer ranking. */
+  async subscribeAllTickers(): Promise<void> {
+    const key = '!ticker@arr';
+    if (this.subscriptions.has(key)) return;
+    await this.openStream(key, this.handleTickerArray.bind(this));
+    log.info('Subscribed to !ticker@arr');
+  }
+
+  async subscribeKline(symbol: string, interval = '1d'): Promise<void> {
+    const stream = `${symbol.toLowerCase()}@kline_${interval}`;
+    if (this.subscriptions.has(stream)) return;
+    await this.openStream(stream, this.handleKline.bind(this));
+    log.info(`Subscribed to ${stream}`);
+  }
+
   async subscribeUserDataStream(listenKey: string): Promise<void> {
     this.listenKey = listenKey;
     const url = `${this.wsBaseUrl}/ws/${listenKey}`;
@@ -59,7 +75,7 @@ export class WebSocketManager extends EventEmitter {
 
   private async openStream(
     streamName: string,
-    handler: (data: Record<string, unknown>) => void,
+    handler: (data: unknown) => void,
   ): Promise<void> {
     const url = `${this.wsBaseUrl}/ws/${streamName}`;
     await this.openStreamByUrl(streamName, url, handler);
@@ -68,7 +84,7 @@ export class WebSocketManager extends EventEmitter {
   private async openCombinedStream(
     streams: string[],
     key: string,
-    handler: (data: Record<string, unknown>) => void,
+    handler: (data: unknown) => void,
   ): Promise<void> {
     const url = `${this.wsBaseUrl}/stream?streams=${streams.join('/')}`;
     await this.openStreamByUrl(key, url, handler);
@@ -77,7 +93,7 @@ export class WebSocketManager extends EventEmitter {
   private async openStreamByUrl(
     key: string,
     url: string,
-    handler: (data: Record<string, unknown>) => void,
+    handler: (data: unknown) => void,
   ): Promise<void> {
     // Close any existing connection for this key — prevents orphaned ping intervals
     const existing = this.subscriptions.get(key);
@@ -154,9 +170,15 @@ export class WebSocketManager extends EventEmitter {
       ws.on('pong', onPong);
       ws.on('message', (raw: Buffer) => {
         try {
-          const parsed = JSON.parse(raw.toString()) as Record<string, unknown>;
-          const data = 'data' in parsed ? (parsed.data as Record<string, unknown>) : parsed;
-          handler(data);
+          const parsed: unknown = JSON.parse(raw.toString());
+          if (Array.isArray(parsed)) {
+            handler(parsed);
+            return;
+          }
+          if (parsed != null && typeof parsed === 'object') {
+            const rec = parsed as Record<string, unknown>;
+            handler('data' in rec ? rec.data : rec);
+          }
         } catch (err) {
           log.error('WS message parse error', { error: String(err) });
         }
@@ -167,7 +189,7 @@ export class WebSocketManager extends EventEmitter {
   private async reconnectStream(
     key: string,
     url: string,
-    handler: (data: Record<string, unknown>) => void,
+    handler: (data: unknown) => void,
   ): Promise<void> {
     if (this.reconnecting.has(key) || this.isShuttingDown) return;
     this.reconnecting.add(key);
@@ -191,13 +213,15 @@ export class WebSocketManager extends EventEmitter {
     this.reconnecting.delete(key);
   }
 
-  private handleMarkPrice(data: Record<string, unknown>): void {
-    if (typeof data.e !== 'string' || data.e !== 'markPriceUpdate') return;
+  private handleMarkPrice(data: unknown): void {
+    if (data == null || typeof data !== 'object') return;
+    const rec = data as Record<string, unknown>;
+    if (typeof rec.e !== 'string' || rec.e !== 'markPriceUpdate') return;
 
     const update: PriceUpdate = {
-      symbol: data.s as string,
-      price: data.p as string,
-      timestamp: data.E as number,
+      symbol: rec.s as string,
+      price: rec.p as string,
+      timestamp: rec.E as number,
     };
 
     const eventId = `${update.symbol}:${update.timestamp}`;
@@ -211,11 +235,40 @@ export class WebSocketManager extends EventEmitter {
     this.emit('priceUpdate', update);
   }
 
-  private handleUserDataEvent(data: Record<string, unknown>): void {
-    const eventType = data.e as string;
+  private handleTickerArray(data: unknown): void {
+    const tickers = parseFuturesTickerArray(data);
+    if (tickers.length === 0) return;
+    this.emit('ticker24h', tickers);
+  }
+
+  private handleKline(data: unknown): void {
+    if (data == null || typeof data !== 'object') return;
+    const rec = data as Record<string, unknown>;
+    if (rec.e !== 'kline') return;
+    const k = rec.k as Record<string, unknown> | undefined;
+    if (k == null) return;
+    const update: KlineUpdate = {
+      symbol: String(rec.s ?? k.s ?? ''),
+      interval: String(k.i ?? '1d'),
+      openTime: Number(k.t),
+      closeTime: Number(k.T),
+      open: String(k.o),
+      high: String(k.h),
+      low: String(k.l),
+      close: String(k.c),
+      volume: String(k.v),
+      isClosed: k.x === true,
+    };
+    this.emit('kline', update);
+  }
+
+  private handleUserDataEvent(data: unknown): void {
+    if (data == null || typeof data !== 'object') return;
+    const rec = data as Record<string, unknown>;
+    const eventType = rec.e as string;
 
     if (eventType === 'ORDER_TRADE_UPDATE') {
-      const order = data.o as Record<string, unknown>;
+      const order = rec.o as Record<string, unknown>;
       const update: OrderUpdate = {
         clientOrderId: order.c as string,
         exchangeOrderId: String(order.i),
@@ -225,7 +278,7 @@ export class WebSocketManager extends EventEmitter {
         avgFillPrice: (order.ap as string) || null,
         fee: (order.n as string) || null,
         feeCurrency: (order.N as string) || null,
-        timestamp: data.E as number,
+        timestamp: rec.E as number,
       };
 
       const eventId = `order:${update.exchangeOrderId}:${update.status}:${update.timestamp}`;
@@ -234,7 +287,7 @@ export class WebSocketManager extends EventEmitter {
 
       this.emit('orderUpdate', update);
     } else if (eventType === 'ACCOUNT_UPDATE') {
-      const accountData = data.a as Record<string, unknown>;
+      const accountData = rec.a as Record<string, unknown>;
       const balances = (accountData.B as Array<Record<string, string>>).map((b) => ({
         asset: b.a,
         balance: b.wb,
@@ -250,7 +303,7 @@ export class WebSocketManager extends EventEmitter {
         liquidationPrice: '0',
         markPrice: '0',
       }));
-      const update: AccountUpdate = { balances, positions, timestamp: data.E as number };
+      const update: AccountUpdate = { balances, positions, timestamp: rec.E as number };
       this.emit('accountUpdate', update);
     }
   }

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Box, AppBar, Toolbar, Typography, Chip } from '@mui/material';
+import { Box, AppBar, Toolbar, Typography, Chip, Button } from '@mui/material';
+import { Link as RouterLink, useLocation } from 'react-router-dom';
 import { useSystemHealth, useStatsSummary } from '../../hooks/useQueries';
 import { useSystemStore } from '../../stores/systemStore';
 
@@ -11,6 +12,7 @@ export function Layout({ children }: LayoutProps): React.ReactElement {
   const { data: health } = useSystemHealth();
   const { data: summary } = useStatsSummary();
   const dashWs = useSystemStore((s) => s.dashboardWsConnected);
+  const loc = useLocation();
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
@@ -31,8 +33,26 @@ export function Layout({ children }: LayoutProps): React.ReactElement {
             color="primary"
             sx={{ flexGrow: 1, minWidth: 0, fontSize: { xs: '1rem', sm: '1.2rem' }, letterSpacing: -0.3 }}
           >
-            Directional Grid
+            Futures Desk
           </Typography>
+          <Button
+            component={RouterLink}
+            to="/"
+            size="small"
+            color={loc.pathname === '/' ? 'primary' : 'inherit'}
+            sx={{ fontWeight: loc.pathname === '/' ? 800 : 600 }}
+          >
+            Grid
+          </Button>
+          <Button
+            component={RouterLink}
+            to="/resistance"
+            size="small"
+            color={loc.pathname === '/resistance' ? 'primary' : 'inherit'}
+            sx={{ fontWeight: loc.pathname === '/resistance' ? 800 : 600 }}
+          >
+            Daily SHORT
+          </Button>
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, justifyContent: 'flex-end' }}>
             {summary?.tradingMode != null && (
               <Chip

@@ -8,8 +8,8 @@ function resolvePositionSide(
   req: OrderRequest,
   hedgeMode: boolean,
 ): 'LONG' | 'SHORT' | 'BOTH' {
-  if (req.positionSide != null) return req.positionSide;
   if (!hedgeMode) return 'BOTH';
+  if (req.positionSide != null) return req.positionSide;
   return req.role === 'SHORT' ? 'SHORT' : 'LONG';
 }
 
@@ -73,5 +73,6 @@ describe('Binance order routing', () => {
       positionSide: 'LONG',
     };
     expect(resolvePositionSide(req, true)).toBe('LONG');
+    expect(resolvePositionSide({ ...req, positionSide: 'SHORT' }, false)).toBe('BOTH');
   });
 });

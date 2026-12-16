@@ -538,6 +538,19 @@ export interface PriceUpdate {
   timestamp: number;
 }
 
+export interface KlineUpdate {
+  symbol: string;
+  interval: string;
+  openTime: number;
+  closeTime: number;
+  open: string;
+  high: string;
+  low: string;
+  close: string;
+  volume: string;
+  isClosed: boolean;
+}
+
 export interface AccountUpdate {
   balances: Array<{ asset: string; balance: string; availableBalance: string }>;
   positions: Array<{

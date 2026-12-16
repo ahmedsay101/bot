@@ -362,3 +362,190 @@ model AppLog {
   @@index([level])
   @@index([timestamp])
 }
+
+// ---------------------------------------------------------------------------
+// Daily Resistance SHORT strategy — isolated from grid/near-price traders.
+// ---------------------------------------------------------------------------
+
+model DrsStrategyState {
+  id              String   @id @default("drs_singleton")
+  enabled         Boolean  @default(false)
+  status          String   @default("STOPPED")
+  lastScanAt      DateTime?
+  lastReconcileAt DateTime?
+  errorMessage    String?
+  configJson      String   @default("{}")
+  updatedAt       DateTime @updatedAt
+}
+
+model DrsTopGainer {
+  id                  String   @id @default(uuid())
+  symbol              String   @unique
+  rank                Int
+  priceChangePercent  String
+  lastPrice           String
+  updatedAt           DateTime @updatedAt
+  createdAt           DateTime @default(now())
+
+  @@index([rank])
+}
+
+model DrsResistanceLevel {
+  id                    String   @id
+  fingerprint           String
+  symbol                String
+  timeframe             String   @default("1d")
+  zoneLower             String
+  zoneUpper             String
+  representativePrice   String
+  score                 Int
+  scoreBreakdownJson    String   @default("{}")
+  touchCount            Int
+  independentTouches    Int
+  touchesJson           String   @default("[]")
+  firstDetectedAt       DateTime
+  lastTouchAt           DateTime
+  status                String
+  permanentlyExcluded   Boolean  @default(false)
+  currentPrice          String
+  distancePct           String
+  algorithmVersion      String
+  detectedAt            DateTime
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@unique([symbol, fingerprint])
+  @@index([symbol])
+  @@index([status])
+}
+
+model DrsPotentialPosition {
+  id                  String   @id @default(uuid())
+  symbol              String
+  gainerRank          Int
+  priceChangePercent  String
+  resistanceId        String
+  fingerprint         String
+  zoneLower           String
+  zoneUpper           String
+  qualityScore        Int
+  entryPrice          String
+  currentPrice        String
+  distanceAbs         String
+  distancePct         String
+  plannedQuantity     String
+  plannedNotional     String
+  estimatedMargin     String
+  takeProfitPrice     String
+  stopLossPrice       String
+  status              String
+  rejectReason        String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([symbol])
+  @@index([status])
+  @@index([fingerprint])
+}
+
+model DrsPosition {
+  id                    String   @id @default(uuid())
+  symbol                String
+  resistanceId          String
+  fingerprint           String
+  status                String
+  clientOrderId         String   @unique
+  exchangeOrderId       String?
+  entryPrice            String
+  avgEntryPrice         String?
+  quantity              String
+  filledQuantity        String   @default("0")
+  leverage              Int
+  notional              String
+  margin                String
+  takeProfitPrice       String
+  stopLossPrice         String
+  tpClientOrderId       String?
+  slClientOrderId       String?
+  tpExchangeOrderId     String?
+  slExchangeOrderId     String?
+  tpStatus              String?
+  slStatus              String?
+  realizedPnl           String   @default("0")
+  unrealizedPnl         String   @default("0")
+  fees                  String   @default("0")
+  funding               String   @default("0")
+  outcome               String?
+  unprotected           Boolean  @default(false)
+  errorMessage          String?
+  openedAt              DateTime?
+  closedAt              DateTime?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  orders DrsOrder[]
+
+  @@index([symbol])
+  @@index([status])
+  @@index([fingerprint])
+}
+
+model DrsOrder {
+  id               String   @id @default(uuid())
+  positionId       String
+  clientOrderId    String   @unique
+  exchangeOrderId  String?
+  symbol           String
+  side             String
+  positionSide     String
+  type             String
+  role             String
+  quantity         String
+  price            String?
+  stopPrice        String?
+  filledQuantity   String   @default("0")
+  avgFillPrice     String?
+  status           String
+  errorCode        String?
+  errorMessage     String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  filledAt         DateTime?
+
+  position DrsPosition @relation(fields: [positionId], references: [id], onDelete: Cascade)
+
+  @@index([positionId])
+  @@index([symbol])
+  @@index([status])
+}
+
+model DrsExclusion {
+  id                     String   @id @default(uuid())
+  resistanceId           String
+  fingerprint            String
+  symbol                 String
+  zoneLower              String
+  zoneUpper              String
+  representativePrice    String
+  positionId             String?
+  entryOrderId           String?
+  stopLossOrderId        String?
+  stopLossExecPrice      String?
+  stopLossExecutedAt     DateTime?
+  closedQuantity         String?
+  realizedPnl            String?
+  reason                 String   @default("BROKEN_RESISTANCE_STOP_LOSS")
+  permanent              Boolean  @default(true)
+  algorithmVersion       String
+  createdAt              DateTime @default(now())
+
+  @@unique([symbol, fingerprint])
+  @@index([symbol])
+  @@index([fingerprint])
+}
+
+model DrsEngineLock {
+  id        String   @id @default("drs_lock")
+  version   Int      @default(0)
+  updatedAt DateTime @updatedAt
+}

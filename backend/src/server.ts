@@ -13,7 +13,8 @@ import { resetTradingData } from './modules/db/resetTradingData';
 import { createApp } from './app';
 import { scheduleRecurringJobs, closeQueues } from './modules/jobs/queues';
 import { startWorkers, stopWorkers } from './modules/jobs/workers';
-import type { OrderUpdate, PriceUpdate } from './types';
+import { DailyResistanceShortEngine } from './modules/drs/engine';
+import type { KlineUpdate, OrderUpdate, PriceUpdate, Ticker24h } from './types';
 
 const log = logger.child({ context: 'Server' });
 
@@ -183,12 +184,32 @@ async function bootstrap(): Promise<void> {
     });
   }
 
-  const server = createApp(db, traderManager, statisticsService, binanceClient, wsManager);
+  const drsEngine = new DailyResistanceShortEngine(db, binanceClient, wsManager);
+  wsManager.on('priceUpdate', (update: PriceUpdate) => {
+    drsEngine.onMarkPrice(update.symbol, update.price);
+  });
+  wsManager.on('orderUpdate', (update: OrderUpdate) => {
+    void drsEngine.onOrderUpdate(update);
+  });
+  wsManager.on('ticker24h', (tickers: Ticker24h[]) => {
+    void drsEngine.onTicker24h(tickers);
+  });
+  wsManager.on('kline', (k: KlineUpdate) => {
+    void drsEngine.onKline(k);
+  });
+  if (simProvider != null) {
+    simProvider.on('orderUpdate', (update: OrderUpdate) => {
+      void drsEngine.onOrderUpdate(update);
+    });
+  }
+
+  const server = createApp(db, traderManager, statisticsService, binanceClient, wsManager, drsEngine);
 
   await scheduleRecurringJobs();
   startWorkers(statisticsService, traderManager);
 
   await traderManager.start();
+  await drsEngine.start();
 
   server.listen(config.node.port, () => {
     log.info(`Server listening on port ${config.node.port}`);
@@ -199,6 +220,7 @@ async function bootstrap(): Promise<void> {
 
     server.close(async () => {
       try {
+        await drsEngine.stop();
         await traderManager.stop();
         await stopWorkers();
         await closeQueues();

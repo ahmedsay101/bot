@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { tradersApi, statisticsApi, systemApi, ordersApi, configApi } from '../services/api';
+import { tradersApi, statisticsApi, systemApi, ordersApi, configApi, drsApi } from '../services/api';
 
 export const queryKeys = {
   traders: ['traders'] as const,
@@ -11,6 +11,8 @@ export const queryKeys = {
   logs: (level?: string) => ['system', 'logs', level] as const,
   orders: (params?: object) => ['orders', params] as const,
   config: ['config'] as const,
+  drsSnapshot: ['drs', 'snapshot'] as const,
+  drsKlines: (symbol: string) => ['drs', 'klines', symbol] as const,
 };
 
 export function useActiveTraders() {
@@ -156,5 +158,24 @@ export function useUpdateConfig() {
   return useMutation({
     mutationFn: (data: Record<string, unknown>) => configApi.update(data),
     onSuccess: () => void qc.invalidateQueries({ queryKey: queryKeys.config }),
+  });
+}
+
+export function useDrsSnapshot() {
+  return useQuery({
+    queryKey: queryKeys.drsSnapshot,
+    queryFn: () => drsApi.snapshot().then((r) => r.data.data),
+    refetchInterval: 4000,
+    staleTime: 0,
+  });
+}
+
+export function useDrsKlines(symbol: string | null) {
+  return useQuery({
+    queryKey: queryKeys.drsKlines(symbol ?? ''),
+    queryFn: () => drsApi.klines(symbol!).then((r) => r.data.data),
+    enabled: symbol != null && symbol.length > 0,
+    refetchInterval: 60_000,
+    staleTime: 15_000,
   });
 }

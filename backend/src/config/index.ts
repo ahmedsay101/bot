@@ -94,6 +94,27 @@ interface AppConfig {
     /** When true, wipe traders/orders/ledger on every boot (fresh start). */
     resetDbOnStart: boolean;
   };
+  /** Isolated Daily Resistance SHORT strategy. DRS_* env keys only. */
+  drs: {
+    strategyName: string;
+    topGainersCount: number;
+    maxActivePositions: number;
+    takeProfitPercent: string;
+    stopLossPercent: string;
+    positionSizingBase: 'EQUITY' | 'BALANCE';
+    leverage: number;
+    resistanceTimeframe: string;
+    resistanceLookbackDays: number;
+    resistanceMaxLevelsPerSymbol: number;
+    resistanceMinTouches: number;
+    resistanceAtrTolerance: string;
+    resistanceMinScore: number;
+    swingLeft: number;
+    swingRight: number;
+    entryTimeInForce: string;
+    tradingEnabled: boolean;
+    scanIntervalMs: number;
+  };
   logging: {
     level: string;
     dir: string;
@@ -176,6 +197,24 @@ const schema = Joi.object({
   SLIPPAGE: Joi.string().default('0.0001'),
   // Wipe trading history on every boot (default on for clean debug runs)
   RESET_DB_ON_START: Joi.boolean().default(true),
+  DRS_STRATEGY_NAME: Joi.string().default('DAILY_RESISTANCE_SHORT'),
+  DRS_TOP_GAINERS_COUNT: Joi.number().integer().min(1).max(50).default(3),
+  DRS_MAX_ACTIVE_POSITIONS: Joi.number().integer().min(1).max(50).default(3),
+  DRS_TAKE_PROFIT_PERCENT: Joi.string().default('15'),
+  DRS_STOP_LOSS_PERCENT: Joi.string().default('15'),
+  DRS_POSITION_SIZING_BASE: Joi.string().valid('EQUITY', 'BALANCE').default('EQUITY'),
+  DRS_LEVERAGE: Joi.number().integer().min(1).max(125).default(1),
+  DRS_RESISTANCE_TIMEFRAME: Joi.string().default('1d'),
+  DRS_RESISTANCE_LOOKBACK_DAYS: Joi.number().integer().min(30).max(1500).default(365),
+  DRS_RESISTANCE_MAX_LEVELS_PER_SYMBOL: Joi.number().integer().min(1).max(50).default(10),
+  DRS_RESISTANCE_MIN_TOUCHES: Joi.number().integer().min(1).max(20).default(2),
+  DRS_RESISTANCE_ATR_TOLERANCE: Joi.string().default('0.25'),
+  DRS_RESISTANCE_MIN_SCORE: Joi.number().integer().min(0).max(100).default(75),
+  DRS_SWING_LEFT: Joi.number().integer().min(1).max(20).default(3),
+  DRS_SWING_RIGHT: Joi.number().integer().min(1).max(20).default(3),
+  DRS_ENTRY_TIME_IN_FORCE: Joi.string().default('GTC'),
+  DRS_TRADING_ENABLED: Joi.boolean().default(false),
+  DRS_SCAN_INTERVAL_MS: Joi.number().integer().min(5000).default(60000),
   LOG_LEVEL: Joi.string().valid('error', 'warn', 'info', 'debug').default('info'),
   LOG_DIR: Joi.string().default('logs'),
 });
@@ -272,6 +311,26 @@ function loadConfig(): AppConfig {
       takerFeeRate: (env.TAKER_FEE_RATE as string) || (env.FEE_RATE as string),
       slippage: env.SLIPPAGE as string,
       resetDbOnStart: env.RESET_DB_ON_START as boolean,
+    },
+    drs: {
+      strategyName: env.DRS_STRATEGY_NAME as string,
+      topGainersCount: env.DRS_TOP_GAINERS_COUNT as number,
+      maxActivePositions: env.DRS_MAX_ACTIVE_POSITIONS as number,
+      takeProfitPercent: env.DRS_TAKE_PROFIT_PERCENT as string,
+      stopLossPercent: env.DRS_STOP_LOSS_PERCENT as string,
+      positionSizingBase: env.DRS_POSITION_SIZING_BASE as 'EQUITY' | 'BALANCE',
+      leverage: env.DRS_LEVERAGE as number,
+      resistanceTimeframe: env.DRS_RESISTANCE_TIMEFRAME as string,
+      resistanceLookbackDays: env.DRS_RESISTANCE_LOOKBACK_DAYS as number,
+      resistanceMaxLevelsPerSymbol: env.DRS_RESISTANCE_MAX_LEVELS_PER_SYMBOL as number,
+      resistanceMinTouches: env.DRS_RESISTANCE_MIN_TOUCHES as number,
+      resistanceAtrTolerance: env.DRS_RESISTANCE_ATR_TOLERANCE as string,
+      resistanceMinScore: env.DRS_RESISTANCE_MIN_SCORE as number,
+      swingLeft: env.DRS_SWING_LEFT as number,
+      swingRight: env.DRS_SWING_RIGHT as number,
+      entryTimeInForce: env.DRS_ENTRY_TIME_IN_FORCE as string,
+      tradingEnabled: env.DRS_TRADING_ENABLED as boolean,
+      scanIntervalMs: env.DRS_SCAN_INTERVAL_MS as number,
     },
     logging: {
       level: env.LOG_LEVEL as string,

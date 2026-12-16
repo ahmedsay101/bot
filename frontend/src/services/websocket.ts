@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '../hooks/useQueries';
 import { useSystemStore } from '../stores/systemStore';
-import type { StatsSummary, TraderSummary, Ticker } from './api';
+import type { StatsSummary, TraderSummary, Ticker, DrsSnapshot } from './api';
 
 const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
 const WS_URL = import.meta.env.VITE_WS_URL ?? `${wsProtocol}//${window.location.host}/ws`;
@@ -63,6 +63,11 @@ export function useWebSocket(): void {
         touchWs();
         try {
           const msg = JSON.parse(event.data as string) as DashboardMessage;
+
+          if (msg.type === 'DRS_SNAPSHOT') {
+            qc.setQueryData<DrsSnapshot>(queryKeys.drsSnapshot, msg as unknown as DrsSnapshot);
+            return;
+          }
 
           if (msg.type === 'TRADER_SNAPSHOT' && msg.trader != null) {
             const snapshot = msg.trader;

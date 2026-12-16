@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { Layout } from './components/layout/Layout';
 import { DashboardPage } from './pages/DashboardPage';
+import { DrsPage } from './pages/DrsPage';
 import { useWebSocket } from './services/websocket';
 
 const queryClient = new QueryClient({
@@ -41,6 +42,7 @@ function AppContent(): React.ReactElement {
     <Layout>
       <Routes>
         <Route path="/" element={<DashboardPage />} />
+        <Route path="/resistance" element={<DrsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Layout>
