@@ -4,7 +4,7 @@ import { adjustQuantity, validateNotional } from '../utils/precision';
 import { calcPositionNotional } from './leverage';
 
 /** Fixed testing-mode base equity (USDT). Realized PnL is added on top. */
-export const TESTING_BASE_EQUITY = '2000';
+export const TESTING_BASE_EQUITY = '400';
 
 export interface AllocationBreakdown {
   totalEquity: Decimal;
@@ -64,7 +64,7 @@ export function calcQuantityFromNotional(
 }
 
 /**
- * Testing equity = base 200 + realized PnL.
+ * Testing equity = base 400 + realized PnL.
  */
 export function calcTestingEquity(realizedPnl: Decimal | string): Decimal {
   return new Decimal(TESTING_BASE_EQUITY).plus(realizedPnl);

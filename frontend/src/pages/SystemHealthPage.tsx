@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Typography, Grid, Card, CardContent, Alert, Chip, LinearProgress } from '@mui/material';
 import { CheckCircle, Error, Warning } from '@mui/icons-material';
-import { useSystemHealth } from '../hooks/useQueries';
+import { useDrsSnapshot, useSystemHealth } from '../hooks/useQueries';
 
 function HealthIndicator({ label, ok }: { label: string; ok: boolean }): React.ReactElement {
   return (
@@ -23,6 +23,7 @@ function formatUptime(ms: number): string {
 
 export function SystemHealthPage(): React.ReactElement {
   const { data: health, isLoading, isError } = useSystemHealth();
+  const { data: drs } = useDrsSnapshot();
 
   if (isLoading) return <Typography>Loading system health...</Typography>;
   if (isError || health == null) return <Alert severity="error">Failed to load system health</Alert>;
@@ -70,8 +71,12 @@ export function SystemHealthPage(): React.ReactElement {
               </Box>
               <Typography variant="body2" color="text.secondary">Memory: {health.memoryMb} MB used</Typography>
               <Typography variant="body2" color="text.secondary" mt={1}>Uptime: {formatUptime(health.uptime)}</Typography>
-              <Typography variant="body2" color="text.secondary" mt={1}>Active Traders: {health.activeTraders}</Typography>
-              <Typography variant="body2" color="text.secondary" mt={1}>Last checked: {new Date(health.timestamp).toLocaleTimeString()}</Typography>
+              <Typography variant="body2" color="text.secondary" mt={1}>
+                DRS slots: {drs?.capacity.occupied ?? '—'} / {drs?.capacity.maxActive ?? '—'}
+              </Typography>
+              <Typography variant="body2" color="text.secondary" mt={1}>
+                Last checked: {new Date(health.timestamp).toLocaleTimeString()}
+              </Typography>
             </CardContent>
           </Card>
         </Grid>

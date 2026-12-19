@@ -16,7 +16,6 @@ import {
 } from '../../src/modules/calc/leverage';
 import { calcQuantityFromNotional, calcAllocation } from '../../src/modules/calc/allocation';
 import { calcEquity, calcUsedMargin } from '../../src/modules/calc/accounting';
-import { buildGridPlan, traderProfitPercent } from '../../src/modules/trader/grid/gridCalc';
 import type { SymbolInfo } from '../../src/types';
 
 const info: SymbolInfo = {
@@ -96,27 +95,6 @@ describe('leverage SSOT', () => {
     expect(calcActualNotional('100', qty).toFixed(0)).toBe('50');
   });
 
-  it('Test 8: every grid level margin × leverage → notional → qty', () => {
-    const plan = buildGridPlan({
-      startPrice: '100',
-      traderAllocation: '100',
-      leverage: 5,
-      levelsPerSide: 10,
-      distancePercent: 5,
-      symbolInfo: info,
-    });
-    for (const level of plan.levels) {
-      const expected = calcPositionNotional(level.allocatedMargin, 5);
-      const actual = new Decimal(level.notional);
-      // After qty rounding, notional ≈ margin × lev
-      const ratio = expected.isZero() ? new Decimal(1) : actual.div(expected);
-      expect(ratio.gte('0.98') && ratio.lte('1.02')).toBe(true);
-      if (new Decimal(level.quantity).gt(0)) {
-        expect(calcActualNotional(level.triggerPrice, level.quantity).toFixed(8)).toBe(level.notional);
-      }
-    }
-  });
-
   it('Test 9: combined trader PnL across leveraged legs', () => {
     // LONG #1: margin 5, lev 5 → notional 25, +$2
     // LONG #2: margin 10 → notional 50, +$5
@@ -126,7 +104,6 @@ describe('leverage SSOT', () => {
     const p3 = calcLeveragedGrossPnl('SHORT', '100', '104', calcPositionNotional('15', 5).div(100)); // -3
     const combined = p1.plus(p2).plus(p3);
     expect(combined.toFixed(0)).toBe('4');
-    expect(traderProfitPercent(combined, '100').toFixed(0)).toBe('4');
   });
 
   it('Test 10: leverage applied exactly once (no double count)', () => {

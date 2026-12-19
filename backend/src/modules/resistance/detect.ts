@@ -20,12 +20,15 @@ export const DEFAULT_RESISTANCE_PARAMS = {
   swingRight: 3,
   atrPeriod: 14,
   atrTolerance: 0.25,
+  clusterAtrMult: 1,
+  clusterPctFloor: 0.06,
+  clusterPctCap: 0.1,
   minTouches: 2,
   minScore: 75,
   maxLevels: 10,
   invalidationAtrMult: 0.25,
   minTouchSeparationBars: 5,
-  recencyHalfLifeDays: 60,
+  recencyHalfLifeDays: 90,
 } as const;
 
 function completedCandles(candles: Candle[]): Candle[] {
@@ -75,22 +78,42 @@ interface Cluster {
   members: SwingHigh[];
 }
 
+function clusterTolerance(
+  price: Decimal,
+  localAtr: Decimal,
+  atrMult: number,
+  pctFloor: number,
+  pctCap: number,
+): Decimal {
+  const atrPart = localAtr.mul(atrMult);
+  const floor = price.mul(pctFloor);
+  const cap = price.mul(pctCap);
+  return Decimal.min(cap, Decimal.max(atrPart, floor));
+}
+
 function clusterSwings(
   swings: SwingHigh[],
   atr: Array<Decimal | null>,
-  atrTolerance: number,
+  atrMult: number,
+  pctFloor: number,
+  pctCap: number,
 ): Cluster[] {
   const sorted = [...swings].sort((a, b) => b.price.cmp(a.price));
   const clusters: Cluster[] = [];
   for (const s of sorted) {
     const localAtr = atrAt(atr, s.index);
-    const tol = localAtr.mul(atrTolerance);
+    const candTol = clusterTolerance(s.price, localAtr, atrMult, pctFloor, pctCap);
     let assigned: Cluster | null = null;
     for (const c of clusters) {
       const mean = c.members
         .reduce((acc, m) => acc.plus(m.price), new Decimal(0))
         .div(c.members.length);
-      if (s.price.minus(mean).abs().lte(Decimal.max(tol, mean.mul('0.002')))) {
+      const clusterAtr = c.members.reduce(
+        (m, mem) => Decimal.max(m, atrAt(atr, mem.index)),
+        new Decimal(0),
+      );
+      const clusterTol = clusterTolerance(mean, clusterAtr, atrMult, pctFloor, pctCap);
+      if (s.price.minus(mean).abs().lte(Decimal.max(candTol, clusterTol))) {
         assigned = c;
         break;
       }
@@ -242,7 +265,8 @@ function classifyStatus(
     }
   }
   if (consecutiveBreaks >= 2) return 'INVALIDATED';
-  if (everBroken && laterBelow) return 'RETEST';
+  // Failed breakout: price has returned below the shelf, so it is resistance again.
+  if (everBroken && laterBelow) return 'VALID';
   if (everBroken) return 'BROKEN';
   return 'VALID';
 }
@@ -257,6 +281,7 @@ function scoreLevel(opts: {
   zoneMid: Decimal;
   rangeLow: Decimal;
   rangeHigh: Decimal;
+  currentPrice: Decimal;
   status: ResistanceStatus;
 }): ResistanceScoreBreakdown {
   const t = opts.independent;
@@ -264,7 +289,7 @@ function scoreLevel(opts: {
   if (t >= 5) touches = 28;
   else if (t === 4) touches = 26;
   else if (t === 3) touches = 20;
-  else if (t === 2) touches = 12;
+  else if (t === 2) touches = 16;
   else touches = 4;
 
   const independence = Math.min(12, Math.max(0, (opts.independent - 1) * 4));
@@ -287,10 +312,14 @@ function scoreLevel(opts: {
   const daysSince = Math.max(0, (opts.now - opts.lastTouchAt) / 86_400_000);
   const recency = 15 * Math.exp(-daysSince / Math.max(1, opts.recencyHalfLifeDays));
 
-  const span = opts.rangeHigh.minus(opts.rangeLow);
+  const eps = new Decimal('0.00000001');
+  const logLow = Decimal.max(opts.rangeLow, eps).ln();
+  const logHigh = Decimal.max(opts.rangeHigh, eps).ln();
+  const logMid = Decimal.max(opts.zoneMid, eps).ln();
+  const logSpan = logHigh.minus(logLow);
   let significance = 0;
-  if (span.gt(0)) {
-    const pct = opts.zoneMid.minus(opts.rangeLow).div(span).toNumber();
+  if (logSpan.gt(0)) {
+    const pct = logMid.minus(logLow).div(logSpan).toNumber();
     significance = Math.min(15, Math.max(0, pct) * 15);
   }
 
@@ -298,8 +327,19 @@ function scoreLevel(opts: {
   if (opts.status === 'VALID') intact = 10;
   else if (opts.status === 'RETEST') intact = 5;
 
+  let overhead = 0;
+  if (opts.status === 'VALID' && opts.currentPrice.gt(0) && opts.zoneMid.gt(opts.currentPrice)) {
+    const ratio = opts.zoneMid.div(opts.currentPrice).toNumber();
+    // Ignore shelves glued to the current tape; require a distinct overhead structure.
+    if (ratio > 1.08 && ratio <= 3) overhead = 18;
+    else if (ratio > 3 && ratio <= 5) overhead = 10;
+  }
+
   const total = Math.round(
-    Math.min(100, Math.max(0, touches + independence + rejection + recency + significance + intact)),
+    Math.min(
+      100,
+      Math.max(0, touches + independence + rejection + recency + significance + intact + overhead),
+    ),
   );
   return {
     touches: Math.round(touches),
@@ -308,6 +348,7 @@ function scoreLevel(opts: {
     recency: Math.round(recency),
     significance: Math.round(significance),
     intact,
+    overhead,
     total,
   };
 }
@@ -329,7 +370,10 @@ export function detectCriticalResistance(
   params: ResistanceDetectParams,
   exclusions: ResistanceExclusionMatch[] = [],
 ): ResistanceDetectResult {
-  const p = { ...DEFAULT_RESISTANCE_PARAMS, ...params };
+  const overrides = Object.fromEntries(
+    Object.entries(params).filter(([, v]) => v !== undefined),
+  ) as ResistanceDetectParams;
+  const p = { ...DEFAULT_RESISTANCE_PARAMS, ...overrides };
   const timeframe = p.timeframe ?? DEFAULT_RESISTANCE_PARAMS.timeframe;
   const now = p.now ?? Date.now();
   const completed = completedCandles(candles);
@@ -361,7 +405,13 @@ export function detectCriticalResistance(
 
   const atr = wilderAtr(completed, p.atrPeriod);
   const swings = findSwingHighs(completed, p.swingLeft, p.swingRight);
-  const clusters = clusterSwings(swings, atr, p.atrTolerance);
+  const clusters = clusterSwings(
+    swings,
+    atr,
+    p.clusterAtrMult,
+    p.clusterPctFloor,
+    p.clusterPctCap,
+  );
 
   const rangeLow = completed.reduce(
     (m, c) => Decimal.min(m, new Decimal(c.low)),
@@ -410,6 +460,7 @@ export function detectCriticalResistance(
       zoneMid: representative,
       rangeLow,
       rangeHigh,
+      currentPrice,
       status: permanentlyExcluded ? 'VALID' : status,
     });
 

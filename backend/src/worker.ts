@@ -27,20 +27,8 @@ async function bootstrap(): Promise<void> {
   await accountLedger.ensureLoaded();
   const statisticsService = new StatisticsService(db, accountLedger, mode);
 
-  // Dummy trader manager for worker (workers only need stats + health)
-  const dummyManager = {
-    getActiveTraderCount: () => 0,
-    getTraderSummary: () => [],
-    getTopGainers: () => [],
-    getTotalRealizedPnl: () => '0',
-    getTotalUnrealizedPnl: () => '0',
-    on: () => dummyManager,
-    off: () => dummyManager,
-    emit: () => false,
-  };
-
   await scheduleRecurringJobs();
-  startWorkers(statisticsService, dummyManager as unknown as import('./modules/trader-manager/TraderManager').TraderManager);
+  startWorkers(statisticsService);
 
   log.info('Worker process started');
 

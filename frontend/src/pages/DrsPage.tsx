@@ -5,9 +5,7 @@ import {
   Card,
   CardContent,
   Chip,
-  Dialog,
-  DialogContent,
-  DialogTitle,
+  Divider,
   Grid,
   Table,
   TableBody,
@@ -19,6 +17,18 @@ import {
 } from '@mui/material';
 import { useDrsKlines, useDrsSnapshot } from '../hooks/useQueries';
 import { DailyCandleChart } from '../components/DailyCandleChart';
+import type { DrsSnapshot } from '../services/api';
+import { pairColor } from '../utils/pairColor';
+
+const OCCUPYING = new Set([
+  'ORDER_SUBMITTING',
+  'PENDING',
+  'PARTIALLY_FILLED',
+  'FILLED',
+  'PROTECTED',
+  'UNPROTECTED',
+  'CLOSING',
+]);
 
 function money(v: unknown): string {
   const n = Number(v);
@@ -44,10 +54,211 @@ function StatCard({ label, value, sub, color }: { label: string; value: string; 
   );
 }
 
+function dash(v: unknown): string {
+  if (v == null || v === '') return '—';
+  return String(v);
+}
+
+function ts(v: unknown): string {
+  if (v == null || v === '') return '—';
+  const d = new Date(String(v));
+  return Number.isNaN(d.getTime()) ? String(v) : d.toLocaleString();
+}
+
+function statusColor(status: string, unprotected: boolean): 'error' | 'warning' | 'success' | 'info' | 'default' {
+  if (unprotected || status === 'UNPROTECTED') return 'error';
+  if (status === 'PENDING' || status === 'ORDER_SUBMITTING') return 'warning';
+  if (status === 'PARTIALLY_FILLED' || status === 'FILLED' || status === 'PROTECTED') return 'success';
+  if (status === 'CLOSING') return 'info';
+  return 'default';
+}
+
+function Detail({ label, value, color }: { label: string; value: React.ReactNode; color?: string }) {
+  return (
+    <Grid item xs={6} sm={4} md={3} lg={2}>
+      <Typography variant="caption" color="text.secondary">{label}</Typography>
+      <Typography
+        variant="body2"
+        color={color}
+        sx={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', wordBreak: 'break-all' }}
+      >
+        {value}
+      </Typography>
+    </Grid>
+  );
+}
+
+function PositionDetailCard({
+  position,
+  mark,
+  color,
+}: {
+  position: Record<string, unknown>;
+  mark: number | undefined;
+  color: string;
+}): React.ReactElement {
+  const status = String(position.status ?? '');
+  const unprotected = Boolean(position.unprotected);
+  const orders = (position.orders as Array<Record<string, unknown>> | undefined) ?? [];
+  const entry = Number(position.avgEntryPrice ?? position.entryPrice);
+  const distPct = mark != null && Number.isFinite(mark) && Number.isFinite(entry) && mark !== 0
+    ? ((entry - mark) / mark) * 100
+    : null;
+
+  return (
+    <Box sx={{ border: 1, borderColor: 'divider', borderRadius: 1, p: 1.5, mb: 1.5, borderLeft: `4px solid ${color}` }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, mb: 1.5 }}>
+        <Chip size="small" color={statusColor(status, unprotected)} label={status} />
+        {unprotected && <Chip size="small" color="error" label="UNPROTECTED" />}
+        <Typography variant="body2" color="text.secondary">
+          {String(position.filledQuantity ?? '0')} / {String(position.quantity)} filled
+          {distPct != null ? ` · ${distPct >= 0 ? '+' : ''}${distPct.toFixed(2)}% to entry vs mark` : ''}
+        </Typography>
+      </Box>
+      {position.errorMessage != null && String(position.errorMessage).length > 0 && (
+        <Alert severity="warning" sx={{ mb: 1.5 }}>{String(position.errorMessage)}</Alert>
+      )}
+      {unprotected && <Alert severity="error" sx={{ mb: 1.5 }}>TP/SL placement failed.</Alert>}
+      <Grid container spacing={1.25}>
+        <Detail label="Position id" value={dash(position.id)} />
+        <Detail label="Resistance id" value={dash(position.resistanceId)} />
+        <Detail label="Fingerprint" value={dash(position.fingerprint)} />
+        <Detail label="Client order id" value={dash(position.clientOrderId)} />
+        <Detail label="Exchange order id" value={dash(position.exchangeOrderId)} />
+        <Detail label="Limit entry" value={money(position.entryPrice)} />
+        <Detail label="Avg entry" value={position.avgEntryPrice == null ? '—' : money(position.avgEntryPrice)} />
+        <Detail label="Mark" value={mark != null && Number.isFinite(mark) ? money(mark) : '—'} />
+        <Detail label="Quantity" value={dash(position.quantity)} />
+        <Detail label="Filled qty" value={dash(position.filledQuantity)} />
+        <Detail label="Leverage" value={`${dash(position.leverage)}x`} />
+        <Detail label="Notional" value={money(position.notional)} />
+        <Detail label="Margin" value={money(position.margin)} />
+        <Detail label="Take profit" value={money(position.takeProfitPrice)} />
+        <Detail label="Stop loss" value={money(position.stopLossPrice)} />
+        <Detail label="TP status" value={dash(position.tpStatus)} />
+        <Detail label="SL status" value={dash(position.slStatus)} />
+        <Detail label="TP client id" value={dash(position.tpClientOrderId)} />
+        <Detail label="SL client id" value={dash(position.slClientOrderId)} />
+        <Detail label="TP exchange id" value={dash(position.tpExchangeOrderId)} />
+        <Detail label="SL exchange id" value={dash(position.slExchangeOrderId)} />
+        <Detail label="Unrealized PnL" value={money(position.unrealizedPnl)} color={pnlColor(position.unrealizedPnl)} />
+        <Detail label="Realized PnL" value={money(position.realizedPnl)} color={pnlColor(position.realizedPnl)} />
+        <Detail label="Fees" value={money(position.fees)} />
+        <Detail label="Funding" value={money(position.funding)} />
+        <Detail label="Outcome" value={dash(position.outcome)} />
+        <Detail label="Opened" value={ts(position.openedAt)} />
+        <Detail label="Closed" value={ts(position.closedAt)} />
+        <Detail label="Created" value={ts(position.createdAt)} />
+        <Detail label="Updated" value={ts(position.updatedAt)} />
+      </Grid>
+      <Typography variant="subtitle2" fontWeight={800} sx={{ mt: 1.5, mb: 0.5 }}>Orders</Typography>
+      <Box sx={{ overflowX: 'auto' }}>
+        <Table size="small" sx={{ minWidth: 920 }}>
+          <TableHead>
+            <TableRow>
+              <TableCell>Role</TableCell>
+              <TableCell>Side</TableCell>
+              <TableCell>Pos side</TableCell>
+              <TableCell>Type</TableCell>
+              <TableCell align="right">Qty filled</TableCell>
+              <TableCell align="right">Price</TableCell>
+              <TableCell align="right">Stop</TableCell>
+              <TableCell>Status</TableCell>
+              <TableCell>Client id</TableCell>
+              <TableCell>Exchange id</TableCell>
+              <TableCell>Filled at</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {orders.map((o) => (
+              <TableRow key={String(o.id ?? o.clientOrderId)}>
+                <TableCell>{dash(o.role)}</TableCell>
+                <TableCell>{dash(o.side)}</TableCell>
+                <TableCell>{dash(o.positionSide)}</TableCell>
+                <TableCell>{dash(o.type)}</TableCell>
+                <TableCell align="right">{dash(o.filledQuantity)} / {dash(o.quantity)}</TableCell>
+                <TableCell align="right">{o.price == null ? '—' : money(o.price)}</TableCell>
+                <TableCell align="right">{o.stopPrice == null ? '—' : money(o.stopPrice)}</TableCell>
+                <TableCell>{dash(o.status)}</TableCell>
+                <TableCell sx={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: 12 }}>{dash(o.clientOrderId)}</TableCell>
+                <TableCell>{dash(o.exchangeOrderId)}</TableCell>
+                <TableCell>{ts(o.filledAt)}</TableCell>
+              </TableRow>
+            ))}
+            {orders.length === 0 && (
+              <TableRow><TableCell colSpan={11}>No nested orders on this position.</TableCell></TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </Box>
+    </Box>
+  );
+}
+
+function ActivePositionsBySymbol({
+  positions,
+  topGainers,
+}: {
+  positions: Array<Record<string, unknown>>;
+  topGainers: DrsSnapshot['topGainers'];
+}): React.ReactElement {
+  const live = positions.filter((p) => OCCUPYING.has(String(p.status)));
+  const rankOrder = topGainers.map((g) => g.symbol);
+  const rank = new Map(topGainers.map((g) => [g.symbol, g.rank]));
+  const marks = new Map(topGainers.map((g) => [g.symbol, Number(g.lastPrice)]));
+  const grouped = [...live.reduce((map, p) => {
+    const symbol = String(p.symbol);
+    const list = map.get(symbol) ?? [];
+    list.push(p);
+    map.set(symbol, list);
+    return map;
+  }, new Map<string, Array<Record<string, unknown>>>()).entries()]
+    .sort((a, b) => (rank.get(a[0]) ?? 999) - (rank.get(b[0]) ?? 999) || a[0].localeCompare(b[0]));
+
+  return (
+    <Card>
+      <CardContent>
+        <Typography variant="subtitle1" fontWeight={800} gutterBottom>
+          Active / pending positions by symbol ({live.length})
+        </Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+          Occupying slots only: pending LIMIT sells and filled/open shorts. Grouped by symbol with full position and order fields.
+        </Typography>
+        {grouped.length === 0 && (
+          <Typography variant="body2" color="text.secondary">No active or pending DRS positions.</Typography>
+        )}
+        {grouped.map(([symbol, rows], i) => {
+          const pending = rows.filter((p) => {
+            const s = String(p.status);
+            return s === 'PENDING' || s === 'ORDER_SUBMITTING' || s === 'PARTIALLY_FILLED';
+          }).length;
+          const open = rows.length - pending;
+          const mark = marks.get(symbol);
+          return (
+            <Box key={symbol} sx={{ mb: i === grouped.length - 1 ? 0 : 2 }}>
+              {i > 0 && <Divider sx={{ mb: 2 }} />}
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: 1, mb: 1 }}>
+                <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: pairColor(symbol, rankOrder) }} />
+                <Typography variant="subtitle1" fontWeight={800} sx={{ color: pairColor(symbol, rankOrder) }}>{symbol}</Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {rows.length} {rows.length === 1 ? 'position' : 'positions'} · open {open} · pending {pending}
+                  {mark != null && Number.isFinite(mark) ? ` · mark ${money(mark)}` : ''}
+                </Typography>
+              </Box>
+              {rows.map((p) => (
+                <PositionDetailCard key={String(p.id)} position={p} mark={mark} color={pairColor(symbol, rankOrder)} />
+              ))}
+            </Box>
+          );
+        })}
+      </CardContent>
+    </Card>
+  );
+}
+
 export function DrsPage(): React.ReactElement {
   const { data, isLoading, error } = useDrsSnapshot();
   const [focus, setFocus] = useState<string | null>(null);
-  const [selected, setSelected] = useState<Record<string, unknown> | null>(null);
 
   const resistances = (data?.resistances ?? []) as Array<Record<string, unknown>>;
   const belowThreshold = (data?.belowThreshold ?? []) as Array<Record<string, unknown>>;
@@ -56,6 +267,8 @@ export function DrsPage(): React.ReactElement {
   const exclusions = (data?.exclusions ?? []) as Array<Record<string, unknown>>;
   const chartSymbol = focus ?? data?.topGainers?.[0]?.symbol ?? null;
   const klines = useDrsKlines(chartSymbol);
+
+  const rankOrder = useMemo(() => (data?.topGainers ?? []).map((g) => g.symbol), [data?.topGainers]);
 
   const chartZones = useMemo(() => {
     return resistances
@@ -69,6 +282,38 @@ export function DrsPage(): React.ReactElement {
       }));
   }, [resistances, chartSymbol]);
 
+  const chartPositions = useMemo(() => {
+    return positions
+      .filter((p) => OCCUPYING.has(String(p.status)) && String(p.symbol) === chartSymbol)
+      .map((p) => ({
+        id: String(p.id),
+        symbol: String(p.symbol),
+        color: pairColor(String(p.symbol), rankOrder),
+        status: String(p.status),
+        entry: Number(p.avgEntryPrice ?? p.entryPrice),
+        takeProfit: Number(p.takeProfitPrice),
+        stopLoss: Number(p.stopLossPrice),
+      }))
+      .filter((p) => Number.isFinite(p.entry));
+  }, [positions, chartSymbol, rankOrder]);
+
+  const occupyingSymbols = useMemo(() => {
+    const seen = new Set<string>();
+    const symbols: string[] = [];
+    for (const p of positions) {
+      if (!OCCUPYING.has(String(p.status))) continue;
+      const symbol = String(p.symbol);
+      if (seen.has(symbol)) continue;
+      seen.add(symbol);
+      symbols.push(symbol);
+    }
+    return symbols.sort((a, b) => {
+      const ia = rankOrder.indexOf(a);
+      const ib = rankOrder.indexOf(b);
+      return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    });
+  }, [positions, rankOrder]);
+
   const mark = Number(
     resistances.find((r) => r.symbol === chartSymbol)?.currentPrice
       ?? data?.topGainers?.find((g) => g.symbol === chartSymbol)?.lastPrice
@@ -81,7 +326,6 @@ export function DrsPage(): React.ReactElement {
 
   const cap = data.capacity;
   const acc = data.account;
-  const orders = (selected?.orders as Array<Record<string, unknown>> | undefined) ?? [];
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -114,6 +358,8 @@ export function DrsPage(): React.ReactElement {
           />
         </Grid>
       </Grid>
+
+      <ActivePositionsBySymbol positions={positions} topGainers={data.topGainers} />
 
       <Card>
         <CardContent>
@@ -160,14 +406,32 @@ export function DrsPage(): React.ReactElement {
 
       <Card>
         <CardContent>
-          <Typography variant="subtitle1" fontWeight={800} gutterBottom>
-            Daily candlesticks {chartSymbol != null ? `· ${chartSymbol}` : ''}
-          </Typography>
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, mb: 1 }}>
+            <Typography variant="subtitle1" fontWeight={800}>
+              Daily candlesticks {chartSymbol != null ? `· ${chartSymbol}` : ''}
+            </Typography>
+            {occupyingSymbols.map((symbol) => (
+              <Chip
+                key={symbol}
+                size="small"
+                label={symbol}
+                onClick={() => setFocus(symbol)}
+                variant={symbol === chartSymbol ? 'filled' : 'outlined'}
+                sx={{
+                  color: pairColor(symbol, rankOrder),
+                  borderColor: pairColor(symbol, rankOrder),
+                  bgcolor: symbol === chartSymbol ? `${pairColor(symbol, rankOrder)}22` : 'transparent',
+                  fontWeight: 700,
+                }}
+              />
+            ))}
+          </Box>
           {klines.isLoading && <LinearProgress sx={{ mb: 1 }} />}
           <DailyCandleChart
             candles={klines.data?.candles ?? []}
             zones={chartZones}
             mark={Number.isFinite(mark) ? mark : undefined}
+            positions={chartPositions}
           />
           <Table size="small">
             <TableHead>
@@ -289,50 +553,6 @@ export function DrsPage(): React.ReactElement {
 
       <Card>
         <CardContent>
-          <Typography variant="subtitle1" fontWeight={800} gutterBottom>Active / reserved SHORT positions</Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>Click a row for fills, protection orders, and PnL detail.</Typography>
-          <Table size="small">
-            <TableHead>
-              <TableRow>
-                <TableCell>Symbol</TableCell>
-                <TableCell>Status</TableCell>
-                <TableCell align="right">Avg entry</TableCell>
-                <TableCell align="right">Qty</TableCell>
-                <TableCell align="right">TP</TableCell>
-                <TableCell align="right">SL</TableCell>
-                <TableCell>Protection</TableCell>
-                <TableCell align="right">uPnL</TableCell>
-                <TableCell align="right">Realized</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {positions.map((p) => (
-                <TableRow key={String(p.id)} hover onClick={() => setSelected(p)} sx={{ cursor: 'pointer' }}>
-                  <TableCell>{String(p.symbol)}</TableCell>
-                  <TableCell><Chip size="small" color={p.unprotected ? 'error' : 'default'} label={String(p.status)} /></TableCell>
-                  <TableCell align="right">{money(p.avgEntryPrice ?? p.entryPrice)}</TableCell>
-                  <TableCell align="right">{String(p.filledQuantity)}/{String(p.quantity)}</TableCell>
-                  <TableCell align="right">{money(p.takeProfitPrice)}</TableCell>
-                  <TableCell align="right">{money(p.stopLossPrice)}</TableCell>
-                  <TableCell>
-                    {p.unprotected
-                      ? <Chip size="small" color="error" label="UNPROTECTED" />
-                      : `${String(p.tpStatus ?? '—')} / ${String(p.slStatus ?? '—')}`}
-                  </TableCell>
-                  <TableCell align="right" sx={{ color: pnlColor(p.unrealizedPnl) }}>{money(p.unrealizedPnl)}</TableCell>
-                  <TableCell align="right" sx={{ color: pnlColor(p.realizedPnl) }}>{money(p.realizedPnl)}</TableCell>
-                </TableRow>
-              ))}
-              {positions.length === 0 && (
-                <TableRow><TableCell colSpan={9}>No DRS positions yet.</TableCell></TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardContent>
           <Typography variant="subtitle1" fontWeight={800} gutterBottom>Permanently excluded resistances</Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
             Blacklisted after a SHORT from that zone hit its stop loss. These cannot generate new entries. No reactivation control.
@@ -366,66 +586,6 @@ export function DrsPage(): React.ReactElement {
           </Table>
         </CardContent>
       </Card>
-
-      <Dialog open={selected != null} onClose={() => setSelected(null)} maxWidth="md" fullWidth>
-        <DialogTitle>
-          {selected != null ? `${String(selected.symbol)} · ${String(selected.status)}` : 'Position'}
-        </DialogTitle>
-        <DialogContent>
-          {selected != null && (
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: 1 }}>
-              <Grid container spacing={1.5}>
-                <Grid item xs={6} md={3}><Typography variant="caption" color="text.secondary">Avg entry</Typography><Typography>{money(selected.avgEntryPrice ?? selected.entryPrice)}</Typography></Grid>
-                <Grid item xs={6} md={3}><Typography variant="caption" color="text.secondary">Qty filled</Typography><Typography>{String(selected.filledQuantity)} / {String(selected.quantity)}</Typography></Grid>
-                <Grid item xs={6} md={3}><Typography variant="caption" color="text.secondary">Notional / margin</Typography><Typography>{money(selected.notional)} / {money(selected.margin)}</Typography></Grid>
-                <Grid item xs={6} md={3}><Typography variant="caption" color="text.secondary">Leverage</Typography><Typography>{String(selected.leverage)}x</Typography></Grid>
-                <Grid item xs={6} md={3}><Typography variant="caption" color="text.secondary">Take profit</Typography><Typography>{money(selected.takeProfitPrice)}</Typography></Grid>
-                <Grid item xs={6} md={3}><Typography variant="caption" color="text.secondary">Stop loss</Typography><Typography>{money(selected.stopLossPrice)}</Typography></Grid>
-                <Grid item xs={6} md={3}><Typography variant="caption" color="text.secondary">Unrealized</Typography><Typography color={pnlColor(selected.unrealizedPnl)}>{money(selected.unrealizedPnl)}</Typography></Grid>
-                <Grid item xs={6} md={3}><Typography variant="caption" color="text.secondary">Realized</Typography><Typography color={pnlColor(selected.realizedPnl)}>{money(selected.realizedPnl)}</Typography></Grid>
-                <Grid item xs={6} md={3}><Typography variant="caption" color="text.secondary">Fees / funding</Typography><Typography>{money(selected.fees)} / {money(selected.funding)}</Typography></Grid>
-                <Grid item xs={6} md={3}><Typography variant="caption" color="text.secondary">Outcome</Typography><Typography>{String(selected.outcome ?? '—')}</Typography></Grid>
-                <Grid item xs={6} md={3}><Typography variant="caption" color="text.secondary">Opened</Typography><Typography>{selected.openedAt != null ? new Date(String(selected.openedAt)).toLocaleString() : '—'}</Typography></Grid>
-                <Grid item xs={6} md={3}><Typography variant="caption" color="text.secondary">Closed</Typography><Typography>{selected.closedAt != null ? new Date(String(selected.closedAt)).toLocaleString() : '—'}</Typography></Grid>
-              </Grid>
-              {selected.unprotected === true && <Alert severity="error">UNPROTECTED — TP/SL placement failed.</Alert>}
-              {selected.errorMessage != null && String(selected.errorMessage).length > 0 && (
-                <Alert severity="warning">{String(selected.errorMessage)}</Alert>
-              )}
-              <Typography variant="subtitle2" fontWeight={800}>Orders</Typography>
-              <Table size="small">
-                <TableHead>
-                  <TableRow>
-                    <TableCell>Role</TableCell>
-                    <TableCell>Side</TableCell>
-                    <TableCell>Pos side</TableCell>
-                    <TableCell>Type</TableCell>
-                    <TableCell align="right">Qty</TableCell>
-                    <TableCell align="right">Price</TableCell>
-                    <TableCell>Status</TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {orders.map((o) => (
-                    <TableRow key={String(o.id ?? o.clientOrderId)}>
-                      <TableCell>{String(o.role)}</TableCell>
-                      <TableCell>{String(o.side)}</TableCell>
-                      <TableCell>{String(o.positionSide)}</TableCell>
-                      <TableCell>{String(o.type)}</TableCell>
-                      <TableCell align="right">{String(o.filledQuantity ?? '0')} / {String(o.quantity)}</TableCell>
-                      <TableCell align="right">{money(o.avgFillPrice ?? o.price ?? o.stopPrice)}</TableCell>
-                      <TableCell>{String(o.status)}</TableCell>
-                    </TableRow>
-                  ))}
-                  {orders.length === 0 && (
-                    <TableRow><TableCell colSpan={7}>No nested orders on this snapshot row.</TableCell></TableRow>
-                  )}
-                </TableBody>
-              </Table>
-            </Box>
-          )}
-        </DialogContent>
-      </Dialog>
     </Box>
   );
 }

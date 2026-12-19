@@ -139,7 +139,7 @@ const schema = Joi.object({
   JWT_SECRET: Joi.string().min(32).required(),
   TRADING_MODE: Joi.string().valid('LIVE', 'SIMULATION').default('SIMULATION'),
   MAX_TRADERS: Joi.number().integer().min(1).max(50).default(1),
-  INITIAL_CAPITAL: Joi.string().default('2000'),
+  INITIAL_CAPITAL: Joi.string().default('400'),
   POSITION_SIZE: Joi.string().default('100'),
   LEVERAGE: Joi.number().integer().min(1).max(125).default(10),
   MARGIN_MODE: Joi.string().valid('ISOLATED', 'CROSSED').default('ISOLATED'),

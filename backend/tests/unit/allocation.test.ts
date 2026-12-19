@@ -31,10 +31,10 @@ describe('allocation', () => {
     expect(a.positionNotional.toFixed(2)).toBe('400.00');
   });
 
-  it('testing equity = 200 + realized pnl', () => {
-    expect(TESTING_BASE_EQUITY).toBe('2000');
-    expect(calcTestingEquity('15.5').toFixed(2)).toBe('2015.50');
-    expect(calcTestingEquity('-10').toFixed(2)).toBe('1990.00');
+  it('testing equity = 400 + realized pnl', () => {
+    expect(TESTING_BASE_EQUITY).toBe('400');
+    expect(calcTestingEquity('15.5').toFixed(2)).toBe('415.50');
+    expect(calcTestingEquity('-10').toFixed(2)).toBe('390.00');
   });
 
   it('total pnl = realized + unrealized', () => {

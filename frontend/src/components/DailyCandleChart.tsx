@@ -18,51 +18,75 @@ export interface ChartZone {
   permanentlyExcluded?: boolean;
 }
 
+export interface ChartPositionLevel {
+  id: string;
+  symbol: string;
+  color: string;
+  status: string;
+  entry: number;
+  takeProfit: number;
+  stopLoss: number;
+}
+
 function zoneFill(z: ChartZone): string {
   if (z.permanentlyExcluded) return 'rgba(239,68,68,0.22)';
   if (z.status === 'VALID') return 'rgba(45,212,191,0.22)';
   return 'rgba(100,116,139,0.18)';
 }
 
+function finite(n: number): boolean {
+  return Number.isFinite(n);
+}
+
 export function DailyCandleChart({
   candles,
   zones,
   mark,
+  positions = [],
 }: {
   candles: DailyBar[];
   zones: ChartZone[];
   mark?: number;
+  positions?: ChartPositionLevel[];
 }): React.ReactElement {
   const layout = useMemo(() => {
-    const w = 900;
-    const h = 320;
+    const w = 960;
+    const h = 340;
     const padL = 68;
-    const padR = 16;
-    const padT = 16;
+    const padR = 108;
+    const padT = 28;
     const padB = 28;
     const plotW = w - padL - padR;
     const plotH = h - padT - padB;
-    if (candles.length === 0) {
-      return { w, h, padL, padT, plotW, plotH, bars: [] as never[], yMin: 0, yMax: 1, yTicks: [] as number[], xScale: (_i: number) => 0, yScale: (_p: number) => 0 };
+    const prices: number[] = [];
+    for (const c of candles) {
+      prices.push(Number(c.high), Number(c.low));
     }
-    const highs = candles.map((c) => Number(c.high));
-    const lows = candles.map((c) => Number(c.low));
-    let yMin = Math.min(...lows);
-    let yMax = Math.max(...highs);
     for (const z of zones) {
-      yMin = Math.min(yMin, Number(z.zoneLower));
-      yMax = Math.max(yMax, Number(z.zoneUpper));
+      prices.push(Number(z.zoneLower), Number(z.zoneUpper));
     }
-    if (mark != null && Number.isFinite(mark)) {
-      yMin = Math.min(yMin, mark);
-      yMax = Math.max(yMax, mark);
+    if (mark != null && finite(mark)) prices.push(mark);
+    for (const p of positions) {
+      prices.push(p.entry, p.takeProfit, p.stopLoss);
     }
+    const valid = prices.filter(finite);
+    if (valid.length === 0) {
+      return {
+        w, h, padL, padT, plotW, plotH,
+        bars: [] as never[],
+        yTicks: [] as number[],
+        yScale: (_p: number) => 0,
+        empty: true,
+      };
+    }
+    let yMin = Math.min(...valid);
+    let yMax = Math.max(...valid);
     const pad = (yMax - yMin) * 0.06 || yMax * 0.01 || 1;
     yMin -= pad;
     yMax += pad;
-    const xScale = (i: number): number => padL + ((i + 0.5) / candles.length) * plotW;
+    const xScale = (i: number): number => padL + ((i + 0.5) / Math.max(1, candles.length)) * plotW;
     const yScale = (p: number): number => padT + ((yMax - p) / (yMax - yMin)) * plotH;
-    const slot = plotW / candles.length;
+    const slot = plotW / Math.max(1, candles.length);
     const bodyW = Math.max(1.5, Math.min(10, slot * 0.62));
     const bars = candles.map((c, i) => {
       const o = Number(c.open);
@@ -84,10 +108,10 @@ export function DailyCandleChart({
     });
     const yTicks: number[] = [];
     for (let i = 0; i <= 4; i++) yTicks.push(yMin + ((yMax - yMin) * i) / 4);
-    return { w, h, padL, padT, plotW, plotH, bars, yMin, yMax, yTicks, xScale, yScale };
-  }, [candles, zones, mark]);
+    return { w, h, padL, padT, plotW, plotH, bars, yTicks, yScale, empty: false };
+  }, [candles, zones, mark, positions]);
 
-  if (candles.length === 0) {
+  if (layout.empty) {
     return (
       <Box sx={{ height: 280, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <Typography color="text.secondary">No daily candles yet.</Typography>
@@ -99,9 +123,28 @@ export function DailyCandleChart({
   const first = candles[0];
   const last = candles[candles.length - 1];
 
+  const levelLines = positions.flatMap((p) => ([
+    { key: `${p.id}-e`, price: p.entry, color: p.color, dash: undefined as string | undefined, width: 2, label: `E ${p.entry.toLocaleString(undefined, { maximumFractionDigits: 4 })}` },
+    { key: `${p.id}-tp`, price: p.takeProfit, color: p.color, dash: '7 4', width: 1.4, label: `TP ${p.takeProfit.toLocaleString(undefined, { maximumFractionDigits: 4 })}` },
+    { key: `${p.id}-sl`, price: p.stopLoss, color: p.color, dash: '2 3', width: 1.4, label: `SL ${p.stopLoss.toLocaleString(undefined, { maximumFractionDigits: 4 })}` },
+  ])).filter((l) => finite(l.price)).sort((a, b) => b.price - a.price);
+
+  const labelYs: number[] = [];
+  for (const line of levelLines) {
+    let y = yScale(line.price);
+    const prev = labelYs[labelYs.length - 1];
+    if (prev != null && y - prev < 13) y = prev + 13;
+    labelYs.push(y);
+  }
+
   return (
-    <Box sx={{ width: '100%', height: 320 }}>
-      <svg viewBox={`0 0 ${w} ${h}`} width="100%" height="100%" role="img" aria-label="Daily candlestick chart">
+    <Box sx={{ width: '100%', height: 340 }}>
+      <svg viewBox={`0 0 ${w} ${h}`} width="100%" height="100%" role="img" aria-label="Daily candlestick chart with position levels">
+        <text x={padL} y={16} fill="#94a3b8" fontSize="11">
+          {positions.length > 0
+            ? 'Pair color: solid entry · dashed TP · dotted SL'
+            : 'Resistance zones in teal; mark is blue dashed'}
+        </text>
         {zones.map((z) => {
           const y1 = yScale(Number(z.zoneUpper));
           const y2 = yScale(Number(z.zoneLower));
@@ -128,7 +171,7 @@ export function DailyCandleChart({
             />
           </g>
         ))}
-        {mark != null && Number.isFinite(mark) && (
+        {mark != null && finite(mark) && (
           <line
             x1={padL}
             x2={padL + plotW}
@@ -138,17 +181,43 @@ export function DailyCandleChart({
             strokeDasharray="4 4"
           />
         )}
+        {levelLines.map((line, i) => (
+          <g key={line.key}>
+            <line
+              x1={padL}
+              x2={padL + plotW}
+              y1={yScale(line.price)}
+              y2={yScale(line.price)}
+              stroke={line.color}
+              strokeWidth={line.width}
+              strokeDasharray={line.dash}
+            />
+            <text
+              x={padL + plotW + 6}
+              y={labelYs[i] + 3}
+              fill={line.color}
+              fontSize="10"
+              fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+            >
+              {line.label}
+            </text>
+          </g>
+        ))}
         {yTicks.map((t) => (
           <text key={t} x={padL - 8} y={yScale(t) + 3} textAnchor="end" fill="#94a3b8" fontSize="11">
             {t.toLocaleString(undefined, { maximumFractionDigits: 4 })}
           </text>
         ))}
-        <text x={padL} y={padT + plotH + 20} fill="#94a3b8" fontSize="11">
-          {new Date(first.openTime).toISOString().slice(0, 10)}
-        </text>
-        <text x={padL + plotW} y={padT + plotH + 20} textAnchor="end" fill="#94a3b8" fontSize="11">
-          {new Date(last.openTime).toISOString().slice(0, 10)}
-        </text>
+        {first != null && last != null && (
+          <>
+            <text x={padL} y={padT + plotH + 20} fill="#94a3b8" fontSize="11">
+              {new Date(first.openTime).toISOString().slice(0, 10)}
+            </text>
+            <text x={padL + plotW} y={padT + plotH + 20} textAnchor="end" fill="#94a3b8" fontSize="11">
+              {new Date(last.openTime).toISOString().slice(0, 10)}
+            </text>
+          </>
+        )}
       </svg>
     </Box>
   );

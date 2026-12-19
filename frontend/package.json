@@ -2,7 +2,7 @@
   "name": "futures-bot-frontend",
   "version": "1.0.0",
   "private": true,
-  "description": "Binance Futures Trading Bot - Dashboard",
+  "description": "Daily Resistance SHORT dashboard",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",

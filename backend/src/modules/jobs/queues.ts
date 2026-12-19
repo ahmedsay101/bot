@@ -56,13 +56,6 @@ export async function scheduleRecurringJobs(): Promise<void> {
     { repeat: { every: 30000 }, removeOnComplete: 10, removeOnFail: 5 },
   );
 
-  // Symbol refresh every minute
-  await symbolRefreshQueue.add(
-    'refresh-symbols',
-    { type: 'refresh-symbols' } satisfies SymbolRefreshJobData,
-    { repeat: { every: config.trading.refreshInterval }, removeOnComplete: 5, removeOnFail: 5 },
-  );
-
   // Health check every 10 seconds
   await healthCheckQueue.add(
     'health-check',

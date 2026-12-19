@@ -1,0 +1,2347 @@
+{
+  "sessionKind": "initial_detection",
+  "symbol": "SKYAIUSDT",
+  "algorithmVersion": "drs-resistance-v2",
+  "detectedAt": "2026-12-19T10:36:35.805Z",
+  "markPrice": "0.06924000",
+  "lastCompletedClose": "0.0526500",
+  "currentPriceUsedByEngine": "0.06932",
+  "data": {
+    "interval": "1d",
+    "lookbackDaysRequested": 365,
+    "candleCountFetched": 370,
+    "completedCandleCount": 369,
+    "firstCompletedOpen": "2025-12-15",
+    "lastCompletedOpen": "2026-12-18",
+    "lastCompletedCloseTime": "2026-12-18T23:59:59.999Z",
+    "formingDaily": {
+      "openTime": "2026-12-19",
+      "high": "0.0699000",
+      "close": "0.0693100"
+    },
+    "rangeLow": 0.01852,
+    "rangeHigh": 0.86669,
+    "swingHighCount": 36
+  },
+  "params": {
+    "timeframe": "1d",
+    "lookbackDays": 365,
+    "swingLeft": 3,
+    "swingRight": 3,
+    "atrPeriod": 14,
+    "atrTolerance": 0.25,
+    "clusterAtrMult": 1,
+    "clusterPctFloor": 0.06,
+    "clusterPctCap": 0.1,
+    "minTouches": 2,
+    "minScore": 75,
+    "maxLevels": 10,
+    "invalidationAtrMult": 0.25,
+    "minTouchSeparationBars": 5,
+    "recencyHalfLifeDays": 90
+  },
+  "counts": {
+    "validCritical": 8,
+    "broken": 0,
+    "invalidated": 2,
+    "excluded": 0,
+    "belowThreshold": 2,
+    "all": 10
+  },
+  "valid": [
+    {
+      "id": "e3b7a0d7a298870f",
+      "fingerprint": "SKYAIUSDT|1d|b9",
+      "status": "VALID",
+      "representativePrice": "0.08724",
+      "zoneLower": "0.08359",
+      "zoneUpper": "0.08888",
+      "score": 98,
+      "scoreBreakdown": {
+        "touches": 28,
+        "independence": 12,
+        "rejection": 20,
+        "recency": 4,
+        "significance": 6,
+        "intact": 10,
+        "overhead": 18,
+        "total": 98
+      },
+      "touchCount": 12,
+      "independentTouches": 5,
+      "distanceAbs": "0.01792",
+      "distancePct": "25.851125",
+      "firstDetectedAt": "2026-04-04",
+      "lastTouchAt": "2026-08-22",
+      "swingHighs": [
+        {
+          "date": "2026-04-04",
+          "high": "0.0888800",
+          "close": "0.0786700"
+        },
+        {
+          "date": "2026-08-17",
+          "high": "0.0835900",
+          "close": "0.0759000"
+        },
+        {
+          "date": "2026-08-22",
+          "high": "0.0872400",
+          "close": "0.0679000"
+        }
+      ],
+      "touches": [
+        {
+          "date": "2026-04-04",
+          "high": "0.08888",
+          "close": "0.07867",
+          "wickRatioAtr": "1.225230",
+          "next5BarDropPct": "0.385351"
+        },
+        {
+          "date": "2026-04-05",
+          "high": "0.08178",
+          "close": "0.0725",
+          "wickRatioAtr": "1.085283",
+          "next5BarDropPct": "0.247860"
+        },
+        {
+          "date": "2026-07-02",
+          "high": "0.10506",
+          "close": "0.07948",
+          "wickRatioAtr": "0.367188",
+          "next5BarDropPct": "0.680563"
+        },
+        {
+          "date": "2026-07-03",
+          "high": "0.08251",
+          "close": "0.07758",
+          "wickRatioAtr": "0.075502",
+          "next5BarDropPct": "0.681372"
+        },
+        {
+          "date": "2026-07-04",
+          "high": "0.07969",
+          "close": "0.06122",
+          "wickRatioAtr": "0.297826",
+          "next5BarDropPct": "0.670097"
+        },
+        {
+          "date": "2026-08-12",
+          "high": "0.08865",
+          "close": "0.079",
+          "wickRatioAtr": "0.452270",
+          "next5BarDropPct": "0.303440"
+        },
+        {
+          "date": "2026-08-13",
+          "high": "0.0844",
+          "close": "0.07823",
+          "wickRatioAtr": "0.297484",
+          "next5BarDropPct": "0.370616"
+        },
+        {
+          "date": "2026-08-14",
+          "high": "0.07946",
+          "close": "0.07377",
+          "wickRatioAtr": "0.285727",
+          "next5BarDropPct": "0.362195"
+        },
+        {
+          "date": "2026-08-17",
+          "high": "0.08359",
+          "close": "0.0759",
+          "wickRatioAtr": "0.414624",
+          "next5BarDropPct": "0.393707"
+        },
+        {
+          "date": "2026-08-20",
+          "high": "0.08052",
+          "close": "0.07484",
+          "wickRatioAtr": "0.304479",
+          "next5BarDropPct": "0.458147"
+        },
+        {
+          "date": "2026-08-21",
+          "high": "0.08355",
+          "close": "0.08248",
+          "wickRatioAtr": "0.059013",
+          "next5BarDropPct": "0.477798"
+        },
+        {
+          "date": "2026-08-22",
+          "high": "0.08724",
+          "close": "0.0679",
+          "wickRatioAtr": "1.040261",
+          "next5BarDropPct": "0.499885"
+        }
+      ]
+    },
+    {
+      "id": "2a0323125a1fa3d5",
+      "fingerprint": "SKYAIUSDT|1d|b18",
+      "status": "VALID",
+      "representativePrice": "0.196",
+      "zoneLower": "0.196",
+      "zoneUpper": "0.196",
+      "score": 97,
+      "scoreBreakdown": {
+        "touches": 26,
+        "independence": 12,
+        "rejection": 20,
+        "recency": 2,
+        "significance": 9,
+        "intact": 10,
+        "overhead": 18,
+        "total": 97
+      },
+      "touchCount": 12,
+      "independentTouches": 4,
+      "distanceAbs": "0.12668",
+      "distancePct": "182.746682",
+      "firstDetectedAt": "2026-04-16",
+      "lastTouchAt": "2026-06-10",
+      "swingHighs": [
+        {
+          "date": "2026-04-16",
+          "high": "0.1960000",
+          "close": "0.1609000"
+        }
+      ],
+      "touches": [
+        {
+          "date": "2026-04-16",
+          "high": "0.196",
+          "close": "0.1609",
+          "wickRatioAtr": "1.641448",
+          "next5BarDropPct": "0.633418"
+        },
+        {
+          "date": "2026-04-18",
+          "high": "0.1958",
+          "close": "0.18396",
+          "wickRatioAtr": "0.529212",
+          "next5BarDropPct": "0.633044"
+        },
+        {
+          "date": "2026-04-19",
+          "high": "0.19034",
+          "close": "0.1822",
+          "wickRatioAtr": "0.353532",
+          "next5BarDropPct": "0.622518"
+        },
+        {
+          "date": "2026-04-20",
+          "high": "0.19253",
+          "close": "0.16085",
+          "wickRatioAtr": "1.055994",
+          "next5BarDropPct": "0.626811"
+        },
+        {
+          "date": "2026-04-26",
+          "high": "0.19687",
+          "close": "0.19012",
+          "wickRatioAtr": "0.205087",
+          "next5BarDropPct": "0.211205"
+        },
+        {
+          "date": "2026-04-27",
+          "high": "0.19192",
+          "close": "0.16446",
+          "wickRatioAtr": "0.843279",
+          "next5BarDropPct": "0.190861"
+        },
+        {
+          "date": "2026-05-28",
+          "high": "0.21488",
+          "close": "0.19244",
+          "wickRatioAtr": "0.261589",
+          "next5BarDropPct": "0.331906"
+        },
+        {
+          "date": "2026-05-31",
+          "high": "0.18759",
+          "close": "0.17427",
+          "wickRatioAtr": "0.171407",
+          "next5BarDropPct": "0.292073"
+        },
+        {
+          "date": "2026-06-03",
+          "high": "0.21455",
+          "close": "0.17235",
+          "wickRatioAtr": "0.510748",
+          "next5BarDropPct": "0.381030"
+        },
+        {
+          "date": "2026-06-04",
+          "high": "0.19035",
+          "close": "0.17516",
+          "wickRatioAtr": "0.192566",
+          "next5BarDropPct": "0.158865"
+        },
+        {
+          "date": "2026-06-05",
+          "high": "0.19234",
+          "close": "0.1858",
+          "wickRatioAtr": "0.087312",
+          "next5BarDropPct": "0.213372"
+        },
+        {
+          "date": "2026-06-10",
+          "high": "0.18858",
+          "close": "0.17242",
+          "wickRatioAtr": "0.194929",
+          "next5BarDropPct": "0.197688"
+        }
+      ]
+    },
+    {
+      "id": "1bb48fcb0bc20fac",
+      "fingerprint": "SKYAIUSDT|1d|b8",
+      "status": "VALID",
+      "representativePrice": "0.33408",
+      "zoneLower": "0.31999",
+      "zoneUpper": "0.34817",
+      "score": 91,
+      "scoreBreakdown": {
+        "touches": 26,
+        "independence": 12,
+        "rejection": 20,
+        "recency": 2,
+        "significance": 11,
+        "intact": 10,
+        "overhead": 10,
+        "total": 91
+      },
+      "touchCount": 12,
+      "independentTouches": 4,
+      "distanceAbs": "0.26476",
+      "distancePct": "381.938834",
+      "firstDetectedAt": "2026-05-16",
+      "lastTouchAt": "2026-06-25",
+      "swingHighs": [
+        {
+          "date": "2026-05-25",
+          "high": "0.3481700",
+          "close": "0.2754900"
+        },
+        {
+          "date": "2026-06-02",
+          "high": "0.3199900",
+          "close": "0.1523600"
+        }
+      ],
+      "touches": [
+        {
+          "date": "2026-05-16",
+          "high": "0.34176",
+          "close": "0.31684",
+          "wickRatioAtr": "0.201630",
+          "next5BarDropPct": "0.212459"
+        },
+        {
+          "date": "2026-05-17",
+          "high": "0.34483",
+          "close": "0.31716",
+          "wickRatioAtr": "0.234985",
+          "next5BarDropPct": "0.388597"
+        },
+        {
+          "date": "2026-05-18",
+          "high": "0.33257",
+          "close": "0.31322",
+          "wickRatioAtr": "0.171955",
+          "next5BarDropPct": "0.366058"
+        },
+        {
+          "date": "2026-05-19",
+          "high": "0.32231",
+          "close": "0.28215",
+          "wickRatioAtr": "0.370900",
+          "next5BarDropPct": "0.345878"
+        },
+        {
+          "date": "2026-05-21",
+          "high": "0.35569",
+          "close": "0.31664",
+          "wickRatioAtr": "0.376223",
+          "next5BarDropPct": "0.407265"
+        },
+        {
+          "date": "2026-05-22",
+          "high": "0.34518",
+          "close": "0.282",
+          "wickRatioAtr": "0.596166",
+          "next5BarDropPct": "0.477142"
+        },
+        {
+          "date": "2026-05-23",
+          "high": "0.31495",
+          "close": "0.30954",
+          "wickRatioAtr": "0.053674",
+          "next5BarDropPct": "0.445880"
+        },
+        {
+          "date": "2026-05-25",
+          "high": "0.34817",
+          "close": "0.27549",
+          "wickRatioAtr": "0.769273",
+          "next5BarDropPct": "0.564523"
+        },
+        {
+          "date": "2026-06-02",
+          "high": "0.31999",
+          "close": "0.15236",
+          "wickRatioAtr": "2.027183",
+          "next5BarDropPct": "0.584987"
+        },
+        {
+          "date": "2026-06-12",
+          "high": "0.3257",
+          "close": "0.31068",
+          "wickRatioAtr": "0.180057",
+          "next5BarDropPct": "0.246300"
+        },
+        {
+          "date": "2026-06-24",
+          "high": "0.3355",
+          "close": "0.26154",
+          "wickRatioAtr": "0.967403",
+          "next5BarDropPct": "0.652548"
+        },
+        {
+          "date": "2026-06-25",
+          "high": "0.31477",
+          "close": "0.28921",
+          "wickRatioAtr": "0.339366",
+          "next5BarDropPct": "0.671220"
+        }
+      ]
+    },
+    {
+      "id": "f7e2d0905c5e3410",
+      "fingerprint": "SKYAIUSDT|1d|b15",
+      "status": "VALID",
+      "representativePrice": "0.26045",
+      "zoneLower": "0.26045",
+      "zoneUpper": "0.26045",
+      "score": 90,
+      "scoreBreakdown": {
+        "touches": 26,
+        "independence": 12,
+        "rejection": 20,
+        "recency": 2,
+        "significance": 10,
+        "intact": 10,
+        "overhead": 10,
+        "total": 90
+      },
+      "touchCount": 6,
+      "independentTouches": 4,
+      "distanceAbs": "0.19113",
+      "distancePct": "275.721293",
+      "firstDetectedAt": "2026-04-23",
+      "lastTouchAt": "2026-06-28",
+      "swingHighs": [
+        {
+          "date": "2026-04-23",
+          "high": "0.2604500",
+          "close": "0.2178100"
+        }
+      ],
+      "touches": [
+        {
+          "date": "2026-04-23",
+          "high": "0.26045",
+          "close": "0.21781",
+          "wickRatioAtr": "1.196090",
+          "next5BarDropPct": "0.403763"
+        },
+        {
+          "date": "2026-05-26",
+          "high": "0.27976",
+          "close": "0.22125",
+          "wickRatioAtr": "0.636139",
+          "next5BarDropPct": "0.458035"
+        },
+        {
+          "date": "2026-05-30",
+          "high": "0.24207",
+          "close": "0.18682",
+          "wickRatioAtr": "0.674372",
+          "next5BarDropPct": "0.451398"
+        },
+        {
+          "date": "2026-06-09",
+          "high": "0.2418",
+          "close": "0.17733",
+          "wickRatioAtr": "0.746081",
+          "next5BarDropPct": "0.374276"
+        },
+        {
+          "date": "2026-06-11",
+          "high": "0.26305",
+          "close": "0.25875",
+          "wickRatioAtr": "0.051396",
+          "next5BarDropPct": "0.355712"
+        },
+        {
+          "date": "2026-06-28",
+          "high": "0.25805",
+          "close": "0.13631",
+          "wickRatioAtr": "1.441519",
+          "next5BarDropPct": "0.713234"
+        }
+      ]
+    },
+    {
+      "id": "cb2cf0c93d3d03f7",
+      "fingerprint": "SKYAIUSDT|1d|b15",
+      "status": "VALID",
+      "representativePrice": "0.063",
+      "zoneLower": "0.062",
+      "zoneUpper": "0.07081",
+      "score": 89,
+      "scoreBreakdown": {
+        "touches": 28,
+        "independence": 12,
+        "rejection": 20,
+        "recency": 14,
+        "significance": 5,
+        "intact": 10,
+        "overhead": 0,
+        "total": 89
+      },
+      "touchCount": 27,
+      "independentTouches": 9,
+      "distanceAbs": "-0.00632",
+      "distancePct": "-9.117138",
+      "firstDetectedAt": "2026-02-28",
+      "lastTouchAt": "2026-12-14",
+      "swingHighs": [
+        {
+          "date": "2026-02-28",
+          "high": "0.0625500",
+          "close": "0.0581000"
+        },
+        {
+          "date": "2026-03-27",
+          "high": "0.0708100",
+          "close": "0.0635600"
+        },
+        {
+          "date": "2026-09-03",
+          "high": "0.0620000",
+          "close": "0.0582700"
+        },
+        {
+          "date": "2026-09-17",
+          "high": "0.0630000",
+          "close": "0.0513900"
+        },
+        {
+          "date": "2026-12-11",
+          "high": "0.0648100",
+          "close": "0.0618100"
+        }
+      ],
+      "touches": [
+        {
+          "date": "2026-02-28",
+          "high": "0.06255",
+          "close": "0.0581",
+          "wickRatioAtr": "1.128991",
+          "next5BarDropPct": "0.430855"
+        },
+        {
+          "date": "2026-03-01",
+          "high": "0.06158",
+          "close": "0.04029",
+          "wickRatioAtr": "4.008315",
+          "next5BarDropPct": "0.421890"
+        },
+        {
+          "date": "2026-03-27",
+          "high": "0.07081",
+          "close": "0.06356",
+          "wickRatioAtr": "1.237310",
+          "next5BarDropPct": "0.188109"
+        },
+        {
+          "date": "2026-03-29",
+          "high": "0.06518",
+          "close": "0.05889",
+          "wickRatioAtr": "1.080223",
+          "next5BarDropPct": "0.117981"
+        },
+        {
+          "date": "2026-03-30",
+          "high": "0.06444",
+          "close": "0.06192",
+          "wickRatioAtr": "0.433004",
+          "next5BarDropPct": "0.152235"
+        },
+        {
+          "date": "2026-03-31",
+          "high": "0.06466",
+          "close": "0.05995",
+          "wickRatioAtr": "0.796112",
+          "next5BarDropPct": "0.155119"
+        },
+        {
+          "date": "2026-04-01",
+          "high": "0.06246",
+          "close": "0.06149",
+          "wickRatioAtr": "0.167486",
+          "next5BarDropPct": "0.125360"
+        },
+        {
+          "date": "2026-07-04",
+          "high": "0.07969",
+          "close": "0.06122",
+          "wickRatioAtr": "0.297826",
+          "next5BarDropPct": "0.670097"
+        },
+        {
+          "date": "2026-07-05",
+          "high": "0.06191",
+          "close": "0.05667",
+          "wickRatioAtr": "0.089710",
+          "next5BarDropPct": "0.575351"
+        },
+        {
+          "date": "2026-07-06",
+          "high": "0.05913",
+          "close": "0.05206",
+          "wickRatioAtr": "0.128877",
+          "next5BarDropPct": "0.555386"
+        },
+        {
+          "date": "2026-07-07",
+          "high": "0.05223",
+          "close": "0.0353",
+          "wickRatioAtr": "0.323873",
+          "next5BarDropPct": "0.496649"
+        },
+        {
+          "date": "2026-07-09",
+          "high": "0.05259",
+          "close": "0.03805",
+          "wickRatioAtr": "0.306815",
+          "next5BarDropPct": "0.425746"
+        },
+        {
+          "date": "2026-08-24",
+          "high": "0.06884",
+          "close": "0.05868",
+          "wickRatioAtr": "0.577304",
+          "next5BarDropPct": "0.366212"
+        },
+        {
+          "date": "2026-08-25",
+          "high": "0.05922",
+          "close": "0.04861",
+          "wickRatioAtr": "0.607830",
+          "next5BarDropPct": "0.263256"
+        },
+        {
+          "date": "2026-08-28",
+          "high": "0.05889",
+          "close": "0.05412",
+          "wickRatioAtr": "0.309910",
+          "next5BarDropPct": "0.170487"
+        },
+        {
+          "date": "2026-08-31",
+          "high": "0.061",
+          "close": "0.05372",
+          "wickRatioAtr": "0.537864",
+          "next5BarDropPct": "0.199180"
+        },
+        {
+          "date": "2026-09-03",
+          "high": "0.062",
+          "close": "0.05827",
+          "wickRatioAtr": "0.298650",
+          "next5BarDropPct": "0.153871"
+        },
+        {
+          "date": "2026-09-04",
+          "high": "0.05966",
+          "close": "0.0571",
+          "wickRatioAtr": "0.215561",
+          "next5BarDropPct": "0.115320"
+        },
+        {
+          "date": "2026-09-05",
+          "high": "0.06193",
+          "close": "0.06185",
+          "wickRatioAtr": "0.007015",
+          "next5BarDropPct": "0.205393"
+        },
+        {
+          "date": "2026-09-06",
+          "high": "0.06198",
+          "close": "0.06036",
+          "wickRatioAtr": "0.149079",
+          "next5BarDropPct": "0.206034"
+        },
+        {
+          "date": "2026-09-07",
+          "high": "0.06072",
+          "close": "0.05694",
+          "wickRatioAtr": "0.360643",
+          "next5BarDropPct": "0.189559"
+        },
+        {
+          "date": "2026-09-08",
+          "high": "0.06005",
+          "close": "0.05576",
+          "wickRatioAtr": "0.424313",
+          "next5BarDropPct": "0.209492"
+        },
+        {
+          "date": "2026-09-16",
+          "high": "0.06196",
+          "close": "0.06068",
+          "wickRatioAtr": "0.159507",
+          "next5BarDropPct": "0.235474"
+        },
+        {
+          "date": "2026-09-17",
+          "high": "0.063",
+          "close": "0.05139",
+          "wickRatioAtr": "1.381070",
+          "next5BarDropPct": "0.248095"
+        },
+        {
+          "date": "2026-12-11",
+          "high": "0.06481",
+          "close": "0.06181",
+          "wickRatioAtr": "0.358724",
+          "next5BarDropPct": "0.455177"
+        },
+        {
+          "date": "2026-12-12",
+          "high": "0.06347",
+          "close": "0.04596",
+          "wickRatioAtr": "1.935898",
+          "next5BarDropPct": "0.443674"
+        },
+        {
+          "date": "2026-12-14",
+          "high": "0.06088",
+          "close": "0.05668",
+          "wickRatioAtr": "0.416488",
+          "next5BarDropPct": "0.325558"
+        }
+      ]
+    },
+    {
+      "id": "6afb1d634bbefd3f",
+      "fingerprint": "SKYAIUSDT|1d|b14",
+      "status": "VALID",
+      "representativePrice": "0.14207",
+      "zoneLower": "0.141",
+      "zoneUpper": "0.14314",
+      "score": 87,
+      "scoreBreakdown": {
+        "touches": 20,
+        "independence": 8,
+        "rejection": 20,
+        "recency": 3,
+        "significance": 8,
+        "intact": 10,
+        "overhead": 18,
+        "total": 87
+      },
+      "touchCount": 6,
+      "independentTouches": 3,
+      "distanceAbs": "0.07275",
+      "distancePct": "104.948067",
+      "firstDetectedAt": "2026-04-11",
+      "lastTouchAt": "2026-08-09",
+      "swingHighs": [
+        {
+          "date": "2026-04-11",
+          "high": "0.1410000",
+          "close": "0.1147500"
+        },
+        {
+          "date": "2026-08-09",
+          "high": "0.1431400",
+          "close": "0.0985600"
+        }
+      ],
+      "touches": [
+        {
+          "date": "2026-04-11",
+          "high": "0.141",
+          "close": "0.11475",
+          "wickRatioAtr": "1.964154",
+          "next5BarDropPct": "0.489007"
+        },
+        {
+          "date": "2026-04-12",
+          "high": "0.14025",
+          "close": "0.12362",
+          "wickRatioAtr": "1.107407",
+          "next5BarDropPct": "0.263957"
+        },
+        {
+          "date": "2026-06-29",
+          "high": "0.14996",
+          "close": "0.12288",
+          "wickRatioAtr": "0.335127",
+          "next5BarDropPct": "0.597759"
+        },
+        {
+          "date": "2026-06-30",
+          "high": "0.12639",
+          "close": "0.10576",
+          "wickRatioAtr": "0.269078",
+          "next5BarDropPct": "0.601472"
+        },
+        {
+          "date": "2026-07-01",
+          "high": "0.12286",
+          "close": "0.10218",
+          "wickRatioAtr": "0.284049",
+          "next5BarDropPct": "0.590021"
+        },
+        {
+          "date": "2026-08-09",
+          "high": "0.14314",
+          "close": "0.09856",
+          "wickRatioAtr": "2.225817",
+          "next5BarDropPct": "0.523683"
+        }
+      ]
+    },
+    {
+      "id": "9ca5b394eee662cc",
+      "fingerprint": "SKYAIUSDT|1d|b16",
+      "status": "VALID",
+      "representativePrice": "0.047195",
+      "zoneLower": "0.04469",
+      "zoneUpper": "0.05281",
+      "score": 87,
+      "scoreBreakdown": {
+        "touches": 28,
+        "independence": 12,
+        "rejection": 20,
+        "recency": 13,
+        "significance": 4,
+        "intact": 10,
+        "overhead": 0,
+        "total": 87
+      },
+      "touchCount": 33,
+      "independentTouches": 9,
+      "distanceAbs": "-0.022125",
+      "distancePct": "-31.917196",
+      "firstDetectedAt": "2026-01-18",
+      "lastTouchAt": "2026-12-08",
+      "swingHighs": [
+        {
+          "date": "2026-01-19",
+          "high": "0.0484200",
+          "close": "0.0462300"
+        },
+        {
+          "date": "2026-02-03",
+          "high": "0.0446900",
+          "close": "0.0394900"
+        },
+        {
+          "date": "2026-03-10",
+          "high": "0.0459700",
+          "close": "0.0433700"
+        },
+        {
+          "date": "2026-03-17",
+          "high": "0.0516800",
+          "close": "0.0468500"
+        },
+        {
+          "date": "2026-09-23",
+          "high": "0.0528100",
+          "close": "0.0463800"
+        },
+        {
+          "date": "2026-11-25",
+          "high": "0.0454200",
+          "close": "0.0336400"
+        }
+      ],
+      "touches": [
+        {
+          "date": "2026-01-18",
+          "high": "0.044",
+          "close": "0.04102",
+          "wickRatioAtr": "1.025269",
+          "next5BarDropPct": "0.113182"
+        },
+        {
+          "date": "2026-01-19",
+          "high": "0.04842",
+          "close": "0.04623",
+          "wickRatioAtr": "0.659139",
+          "next5BarDropPct": "0.184634"
+        },
+        {
+          "date": "2026-01-20",
+          "high": "0.04704",
+          "close": "0.04314",
+          "wickRatioAtr": "1.155979",
+          "next5BarDropPct": "0.198554"
+        },
+        {
+          "date": "2026-01-21",
+          "high": "0.04384",
+          "close": "0.04256",
+          "wickRatioAtr": "0.371638",
+          "next5BarDropPct": "0.140055"
+        },
+        {
+          "date": "2026-02-03",
+          "high": "0.04469",
+          "close": "0.03949",
+          "wickRatioAtr": "1.430275",
+          "next5BarDropPct": "0.302752"
+        },
+        {
+          "date": "2026-02-25",
+          "high": "0.04418",
+          "close": "0.04269",
+          "wickRatioAtr": "0.501557",
+          "next5BarDropPct": "0.194206"
+        },
+        {
+          "date": "2026-02-26",
+          "high": "0.04522",
+          "close": "0.0442",
+          "wickRatioAtr": "0.345681",
+          "next5BarDropPct": "0.212738"
+        },
+        {
+          "date": "2026-03-04",
+          "high": "0.05098",
+          "close": "0.03936",
+          "wickRatioAtr": "1.745800",
+          "next5BarDropPct": "0.259121"
+        },
+        {
+          "date": "2026-03-05",
+          "high": "0.04387",
+          "close": "0.04053",
+          "wickRatioAtr": "0.510215",
+          "next5BarDropPct": "0.116708"
+        },
+        {
+          "date": "2026-03-06",
+          "high": "0.0452",
+          "close": "0.04417",
+          "wickRatioAtr": "0.160487",
+          "next5BarDropPct": "0.105088"
+        },
+        {
+          "date": "2026-03-07",
+          "high": "0.04439",
+          "close": "0.04137",
+          "wickRatioAtr": "0.484121",
+          "next5BarDropPct": "0.087858"
+        },
+        {
+          "date": "2026-03-08",
+          "high": "0.04337",
+          "close": "0.04237",
+          "wickRatioAtr": "0.166735",
+          "next5BarDropPct": "0.066175"
+        },
+        {
+          "date": "2026-03-10",
+          "high": "0.04597",
+          "close": "0.04337",
+          "wickRatioAtr": "0.470396",
+          "next5BarDropPct": "0.112465"
+        },
+        {
+          "date": "2026-03-11",
+          "high": "0.0443",
+          "close": "0.04234",
+          "wickRatioAtr": "0.369541",
+          "next5BarDropPct": "0.079007"
+        },
+        {
+          "date": "2026-03-13",
+          "high": "0.04391",
+          "close": "0.04275",
+          "wickRatioAtr": "0.238945",
+          "next5BarDropPct": "0.050558"
+        },
+        {
+          "date": "2026-03-17",
+          "high": "0.05168",
+          "close": "0.04685",
+          "wickRatioAtr": "0.999115",
+          "next5BarDropPct": "0.182469"
+        },
+        {
+          "date": "2026-03-19",
+          "high": "0.04784",
+          "close": "0.04454",
+          "wickRatioAtr": "0.693089",
+          "next5BarDropPct": "0.116848"
+        },
+        {
+          "date": "2026-07-07",
+          "high": "0.05223",
+          "close": "0.0353",
+          "wickRatioAtr": "0.323873",
+          "next5BarDropPct": "0.496649"
+        },
+        {
+          "date": "2026-07-08",
+          "high": "0.03825",
+          "close": "0.03469",
+          "wickRatioAtr": "0.072074",
+          "next5BarDropPct": "0.312680"
+        },
+        {
+          "date": "2026-07-09",
+          "high": "0.05259",
+          "close": "0.03805",
+          "wickRatioAtr": "0.306815",
+          "next5BarDropPct": "0.425746"
+        },
+        {
+          "date": "2026-07-10",
+          "high": "0.0419",
+          "close": "0.03764",
+          "wickRatioAtr": "0.095673",
+          "next5BarDropPct": "0.306205"
+        },
+        {
+          "date": "2026-07-11",
+          "high": "0.04382",
+          "close": "0.03462",
+          "wickRatioAtr": "0.218663",
+          "next5BarDropPct": "0.336604"
+        },
+        {
+          "date": "2026-07-12",
+          "high": "0.0365",
+          "close": "0.03367",
+          "wickRatioAtr": "0.071795",
+          "next5BarDropPct": "0.218630"
+        },
+        {
+          "date": "2026-08-03",
+          "high": "0.0428",
+          "close": "0.04036",
+          "wickRatioAtr": "0.220241",
+          "next5BarDropPct": "0.332710"
+        },
+        {
+          "date": "2026-09-23",
+          "high": "0.05281",
+          "close": "0.04638",
+          "wickRatioAtr": "0.950606",
+          "next5BarDropPct": "0.296724"
+        },
+        {
+          "date": "2026-09-27",
+          "high": "0.04702",
+          "close": "0.04419",
+          "wickRatioAtr": "0.492154",
+          "next5BarDropPct": "0.210123"
+        },
+        {
+          "date": "2026-09-28",
+          "high": "0.04458",
+          "close": "0.03938",
+          "wickRatioAtr": "0.885720",
+          "next5BarDropPct": "0.166891"
+        },
+        {
+          "date": "2026-09-30",
+          "high": "0.04386",
+          "close": "0.04251",
+          "wickRatioAtr": "0.243085",
+          "next5BarDropPct": "0.292978"
+        },
+        {
+          "date": "2026-10-01",
+          "high": "0.04408",
+          "close": "0.04288",
+          "wickRatioAtr": "0.224338",
+          "next5BarDropPct": "0.296506"
+        },
+        {
+          "date": "2026-10-02",
+          "high": "0.04401",
+          "close": "0.0426",
+          "wickRatioAtr": "0.272698",
+          "next5BarDropPct": "0.295387"
+        },
+        {
+          "date": "2026-11-22",
+          "high": "0.04493",
+          "close": "0.03727",
+          "wickRatioAtr": "1.370016",
+          "next5BarDropPct": "0.308035"
+        },
+        {
+          "date": "2026-11-25",
+          "high": "0.04542",
+          "close": "0.03364",
+          "wickRatioAtr": "1.977831",
+          "next5BarDropPct": "0.315500"
+        },
+        {
+          "date": "2026-12-08",
+          "high": "0.04342",
+          "close": "0.03721",
+          "wickRatioAtr": "1.027152",
+          "next5BarDropPct": "0.238830"
+        }
+      ]
+    },
+    {
+      "id": "10a1ca17be02c021",
+      "fingerprint": "SKYAIUSDT|1d|b9",
+      "status": "VALID",
+      "representativePrice": "0.385085",
+      "zoneLower": "0.3825",
+      "zoneUpper": "0.39949",
+      "score": 84,
+      "scoreBreakdown": {
+        "touches": 28,
+        "independence": 12,
+        "rejection": 20,
+        "recency": 2,
+        "significance": 12,
+        "intact": 10,
+        "overhead": 0,
+        "total": 84
+      },
+      "touchCount": 14,
+      "independentTouches": 5,
+      "distanceAbs": "0.315765",
+      "distancePct": "455.517888",
+      "firstDetectedAt": "2026-05-01",
+      "lastTouchAt": "2026-06-27",
+      "swingHighs": [
+        {
+          "date": "2026-05-20",
+          "high": "0.3825000",
+          "close": "0.3239400"
+        },
+        {
+          "date": "2026-06-07",
+          "high": "0.3831700",
+          "close": "0.2247600"
+        },
+        {
+          "date": "2026-06-22",
+          "high": "0.3994900",
+          "close": "0.3310800"
+        },
+        {
+          "date": "2026-06-27",
+          "high": "0.3870000",
+          "close": "0.2552200"
+        }
+      ],
+      "touches": [
+        {
+          "date": "2026-05-01",
+          "high": "0.39747",
+          "close": "0.35952",
+          "wickRatioAtr": "0.837631",
+          "next5BarDropPct": "0.179812"
+        },
+        {
+          "date": "2026-05-15",
+          "high": "0.39452",
+          "close": "0.33964",
+          "wickRatioAtr": "0.430383",
+          "next5BarDropPct": "0.317779"
+        },
+        {
+          "date": "2026-05-20",
+          "high": "0.3825",
+          "close": "0.32394",
+          "wickRatioAtr": "0.541283",
+          "next5BarDropPct": "0.448810"
+        },
+        {
+          "date": "2026-06-06",
+          "high": "0.36796",
+          "close": "0.34963",
+          "wickRatioAtr": "0.221715",
+          "next5BarDropPct": "0.588814"
+        },
+        {
+          "date": "2026-06-07",
+          "high": "0.38317",
+          "close": "0.22476",
+          "wickRatioAtr": "1.790059",
+          "next5BarDropPct": "0.605136"
+        },
+        {
+          "date": "2026-06-13",
+          "high": "0.37344",
+          "close": "0.35591",
+          "wickRatioAtr": "0.208509",
+          "next5BarDropPct": "0.247938"
+        },
+        {
+          "date": "2026-06-14",
+          "high": "0.38583",
+          "close": "0.37936",
+          "wickRatioAtr": "0.078602",
+          "next5BarDropPct": "0.208408"
+        },
+        {
+          "date": "2026-06-18",
+          "high": "0.40799",
+          "close": "0.34704",
+          "wickRatioAtr": "0.682976",
+          "next5BarDropPct": "0.218020"
+        },
+        {
+          "date": "2026-06-19",
+          "high": "0.36958",
+          "close": "0.35522",
+          "wickRatioAtr": "0.168012",
+          "next5BarDropPct": "0.328183"
+        },
+        {
+          "date": "2026-06-20",
+          "high": "0.37974",
+          "close": "0.36362",
+          "wickRatioAtr": "0.196664",
+          "next5BarDropPct": "0.346158"
+        },
+        {
+          "date": "2026-06-21",
+          "high": "0.37881",
+          "close": "0.37046",
+          "wickRatioAtr": "0.105005",
+          "next5BarDropPct": "0.344553"
+        },
+        {
+          "date": "2026-06-22",
+          "high": "0.39949",
+          "close": "0.33108",
+          "wickRatioAtr": "0.868135",
+          "next5BarDropPct": "0.388696"
+        },
+        {
+          "date": "2026-06-26",
+          "high": "0.37795",
+          "close": "0.37678",
+          "wickRatioAtr": "0.015323",
+          "next5BarDropPct": "0.734621"
+        },
+        {
+          "date": "2026-06-27",
+          "high": "0.387",
+          "close": "0.25522",
+          "wickRatioAtr": "1.624913",
+          "next5BarDropPct": "0.803075"
+        }
+      ]
+    }
+  ],
+  "broken": [],
+  "invalidated": [
+    {
+      "id": "6ca20d8ffac76d20",
+      "fingerprint": "SKYAIUSDT|1d|b20",
+      "status": "INVALIDATED",
+      "representativePrice": "0.04066",
+      "zoneLower": "0.039",
+      "zoneUpper": "0.04262",
+      "score": 75,
+      "scoreBreakdown": {
+        "touches": 28,
+        "independence": 12,
+        "rejection": 19,
+        "recency": 13,
+        "significance": 3,
+        "intact": 0,
+        "overhead": 0,
+        "total": 75
+      },
+      "touchCount": 47,
+      "independentTouches": 15,
+      "distanceAbs": "-0.02866",
+      "distancePct": "-41.344489",
+      "firstDetectedAt": "2025-12-28",
+      "lastTouchAt": "2026-12-08",
+      "swingHighs": [
+        {
+          "date": "2025-12-28",
+          "high": "0.0390000",
+          "close": "0.0366600"
+        },
+        {
+          "date": "2026-01-07",
+          "high": "0.0411500",
+          "close": "0.0399700"
+        },
+        {
+          "date": "2026-02-14",
+          "high": "0.0402400",
+          "close": "0.0391100"
+        },
+        {
+          "date": "2026-10-25",
+          "high": "0.0398500",
+          "close": "0.0340300"
+        },
+        {
+          "date": "2026-11-08",
+          "high": "0.0410800",
+          "close": "0.0357500"
+        },
+        {
+          "date": "2026-11-15",
+          "high": "0.0426200",
+          "close": "0.0379400"
+        }
+      ],
+      "touches": [
+        {
+          "date": "2025-12-28",
+          "high": "0.039",
+          "close": "0.03666",
+          "wickRatioAtr": "0.961550",
+          "next5BarDropPct": "0.163077"
+        },
+        {
+          "date": "2025-12-31",
+          "high": "0.03841",
+          "close": "0.03808",
+          "wickRatioAtr": "0.120862",
+          "next5BarDropPct": "0.118459"
+        },
+        {
+          "date": "2026-01-01",
+          "high": "0.03841",
+          "close": "0.0367",
+          "wickRatioAtr": "0.630415",
+          "next5BarDropPct": "0.118459"
+        },
+        {
+          "date": "2026-01-04",
+          "high": "0.0388",
+          "close": "0.03791",
+          "wickRatioAtr": "0.336617",
+          "next5BarDropPct": "0.096392"
+        },
+        {
+          "date": "2026-01-05",
+          "high": "0.03966",
+          "close": "0.03847",
+          "wickRatioAtr": "0.446752",
+          "next5BarDropPct": "0.115986"
+        },
+        {
+          "date": "2026-01-06",
+          "high": "0.03893",
+          "close": "0.03854",
+          "wickRatioAtr": "0.147060",
+          "next5BarDropPct": "0.099409"
+        },
+        {
+          "date": "2026-01-07",
+          "high": "0.04115",
+          "close": "0.03997",
+          "wickRatioAtr": "0.431379",
+          "next5BarDropPct": "0.147995"
+        },
+        {
+          "date": "2026-01-08",
+          "high": "0.04004",
+          "close": "0.03709",
+          "wickRatioAtr": "1.066623",
+          "next5BarDropPct": "0.124376"
+        },
+        {
+          "date": "2026-01-10",
+          "high": "0.03872",
+          "close": "0.0368",
+          "wickRatioAtr": "0.706094",
+          "next5BarDropPct": "0.088326"
+        },
+        {
+          "date": "2026-01-13",
+          "high": "0.03977",
+          "close": "0.03895",
+          "wickRatioAtr": "0.293658",
+          "next5BarDropPct": "0.067136"
+        },
+        {
+          "date": "2026-01-14",
+          "high": "0.03912",
+          "close": "0.0384",
+          "wickRatioAtr": "0.263043",
+          "next5BarDropPct": "0.051636"
+        },
+        {
+          "date": "2026-02-02",
+          "high": "0.04198",
+          "close": "0.03672",
+          "wickRatioAtr": "1.602182",
+          "next5BarDropPct": "0.253692"
+        },
+        {
+          "date": "2026-02-05",
+          "high": "0.04089",
+          "close": "0.034",
+          "wickRatioAtr": "1.751459",
+          "next5BarDropPct": "0.237955"
+        },
+        {
+          "date": "2026-02-10",
+          "high": "0.03965",
+          "close": "0.03722",
+          "wickRatioAtr": "0.634888",
+          "next5BarDropPct": "0.139723"
+        },
+        {
+          "date": "2026-02-11",
+          "high": "0.03843",
+          "close": "0.03674",
+          "wickRatioAtr": "0.444847",
+          "next5BarDropPct": "0.097320"
+        },
+        {
+          "date": "2026-02-12",
+          "high": "0.03918",
+          "close": "0.03803",
+          "wickRatioAtr": "0.298825",
+          "next5BarDropPct": "0.114599"
+        },
+        {
+          "date": "2026-02-14",
+          "high": "0.04024",
+          "close": "0.03911",
+          "wickRatioAtr": "0.313777",
+          "next5BarDropPct": "0.114314"
+        },
+        {
+          "date": "2026-02-15",
+          "high": "0.03975",
+          "close": "0.03781",
+          "wickRatioAtr": "0.549168",
+          "next5BarDropPct": "0.103396"
+        },
+        {
+          "date": "2026-02-16",
+          "high": "0.039",
+          "close": "0.03857",
+          "wickRatioAtr": "0.125563",
+          "next5BarDropPct": "0.086154"
+        },
+        {
+          "date": "2026-02-17",
+          "high": "0.03885",
+          "close": "0.03737",
+          "wickRatioAtr": "0.440950",
+          "next5BarDropPct": "0.082625"
+        },
+        {
+          "date": "2026-02-20",
+          "high": "0.03902",
+          "close": "0.0384",
+          "wickRatioAtr": "0.202899",
+          "next5BarDropPct": "0.036904"
+        },
+        {
+          "date": "2026-02-21",
+          "high": "0.03937",
+          "close": "0.03864",
+          "wickRatioAtr": "0.246596",
+          "next5BarDropPct": "0.043688"
+        },
+        {
+          "date": "2026-02-22",
+          "high": "0.04005",
+          "close": "0.03896",
+          "wickRatioAtr": "0.375548",
+          "next5BarDropPct": "0.054931"
+        },
+        {
+          "date": "2026-07-07",
+          "high": "0.05223",
+          "close": "0.0353",
+          "wickRatioAtr": "0.323873",
+          "next5BarDropPct": "0.496649"
+        },
+        {
+          "date": "2026-07-08",
+          "high": "0.03825",
+          "close": "0.03469",
+          "wickRatioAtr": "0.072074",
+          "next5BarDropPct": "0.312680"
+        },
+        {
+          "date": "2026-07-09",
+          "high": "0.05259",
+          "close": "0.03805",
+          "wickRatioAtr": "0.306815",
+          "next5BarDropPct": "0.425746"
+        },
+        {
+          "date": "2026-07-10",
+          "high": "0.0419",
+          "close": "0.03764",
+          "wickRatioAtr": "0.095673",
+          "next5BarDropPct": "0.306205"
+        },
+        {
+          "date": "2026-07-11",
+          "high": "0.04382",
+          "close": "0.03462",
+          "wickRatioAtr": "0.218663",
+          "next5BarDropPct": "0.336604"
+        },
+        {
+          "date": "2026-07-12",
+          "high": "0.0365",
+          "close": "0.03367",
+          "wickRatioAtr": "0.071795",
+          "next5BarDropPct": "0.218630"
+        },
+        {
+          "date": "2026-07-13",
+          "high": "0.03504",
+          "close": "0.03164",
+          "wickRatioAtr": "0.092162",
+          "next5BarDropPct": "0.186073"
+        },
+        {
+          "date": "2026-07-14",
+          "high": "0.03278",
+          "close": "0.03073",
+          "wickRatioAtr": "0.059522",
+          "next5BarDropPct": "0.175107"
+        },
+        {
+          "date": "2026-07-15",
+          "high": "0.03164",
+          "close": "0.02973",
+          "wickRatioAtr": "0.059383",
+          "next5BarDropPct": "0.145386"
+        },
+        {
+          "date": "2026-07-16",
+          "high": "0.03452",
+          "close": "0.03384",
+          "wickRatioAtr": "0.022491",
+          "next5BarDropPct": "0.216686"
+        },
+        {
+          "date": "2026-07-17",
+          "high": "0.03657",
+          "close": "0.02897",
+          "wickRatioAtr": "0.265269",
+          "next5BarDropPct": "0.278917"
+        },
+        {
+          "date": "2026-10-04",
+          "high": "0.04255",
+          "close": "0.03673",
+          "wickRatioAtr": "1.075669",
+          "next5BarDropPct": "0.271210"
+        },
+        {
+          "date": "2026-10-05",
+          "high": "0.03966",
+          "close": "0.03541",
+          "wickRatioAtr": "0.784571",
+          "next5BarDropPct": "0.209531"
+        },
+        {
+          "date": "2026-10-25",
+          "high": "0.03985",
+          "close": "0.03403",
+          "wickRatioAtr": "1.476942",
+          "next5BarDropPct": "0.238896"
+        },
+        {
+          "date": "2026-11-08",
+          "high": "0.04108",
+          "close": "0.03575",
+          "wickRatioAtr": "1.473794",
+          "next5BarDropPct": "0.262171"
+        },
+        {
+          "date": "2026-11-13",
+          "high": "0.03897",
+          "close": "0.03727",
+          "wickRatioAtr": "0.450757",
+          "next5BarDropPct": "0.148576"
+        },
+        {
+          "date": "2026-11-15",
+          "high": "0.04262",
+          "close": "0.03794",
+          "wickRatioAtr": "1.128471",
+          "next5BarDropPct": "0.354294"
+        },
+        {
+          "date": "2026-11-18",
+          "high": "0.03989",
+          "close": "0.03395",
+          "wickRatioAtr": "1.344724",
+          "next5BarDropPct": "0.337679"
+        },
+        {
+          "date": "2026-11-21",
+          "high": "0.0398",
+          "close": "0.03834",
+          "wickRatioAtr": "0.284616",
+          "next5BarDropPct": "0.336181"
+        },
+        {
+          "date": "2026-11-23",
+          "high": "0.03804",
+          "close": "0.03678",
+          "wickRatioAtr": "0.235215",
+          "next5BarDropPct": "0.182702"
+        },
+        {
+          "date": "2026-11-24",
+          "high": "0.03778",
+          "close": "0.03745",
+          "wickRatioAtr": "0.061519",
+          "next5BarDropPct": "0.177078"
+        },
+        {
+          "date": "2026-11-28",
+          "high": "0.04",
+          "close": "0.03344",
+          "wickRatioAtr": "1.103660",
+          "next5BarDropPct": "0.286000"
+        },
+        {
+          "date": "2026-12-07",
+          "high": "0.04088",
+          "close": "0.03738",
+          "wickRatioAtr": "0.589212",
+          "next5BarDropPct": "0.312378"
+        },
+        {
+          "date": "2026-12-08",
+          "high": "0.04342",
+          "close": "0.03721",
+          "wickRatioAtr": "1.027152",
+          "next5BarDropPct": "0.238830"
+        }
+      ]
+    },
+    {
+      "id": "3173c86b688432fc",
+      "fingerprint": "SKYAIUSDT|1d|b16",
+      "status": "INVALIDATED",
+      "representativePrice": "0.0361",
+      "zoneLower": "0.03275",
+      "zoneUpper": "0.03657",
+      "score": 75,
+      "scoreBreakdown": {
+        "touches": 28,
+        "independence": 12,
+        "rejection": 20,
+        "recency": 12,
+        "significance": 3,
+        "intact": 0,
+        "overhead": 0,
+        "total": 75
+      },
+      "touchCount": 33,
+      "independentTouches": 7,
+      "distanceAbs": "-0.03322",
+      "distancePct": "-47.922677",
+      "firstDetectedAt": "2025-12-15",
+      "lastTouchAt": "2026-12-03",
+      "swingHighs": [
+        {
+          "date": "2025-12-20",
+          "high": "0.0327500",
+          "close": "0.0319700"
+        },
+        {
+          "date": "2026-07-17",
+          "high": "0.0365700",
+          "close": "0.0289700"
+        },
+        {
+          "date": "2026-10-10",
+          "high": "0.0361000",
+          "close": "0.0345400"
+        }
+      ],
+      "touches": [
+        {
+          "date": "2025-12-15",
+          "high": "0.03286",
+          "close": "0.03117",
+          "wickRatioAtr": "8.000000",
+          "next5BarDropPct": "0.115033"
+        },
+        {
+          "date": "2025-12-20",
+          "high": "0.03275",
+          "close": "0.03197",
+          "wickRatioAtr": "8.000000",
+          "next5BarDropPct": "0.081221"
+        },
+        {
+          "date": "2026-02-06",
+          "high": "0.03518",
+          "close": "0.0325",
+          "wickRatioAtr": "0.691738",
+          "next5BarDropPct": "0.114269"
+        },
+        {
+          "date": "2026-02-07",
+          "high": "0.034",
+          "close": "0.03194",
+          "wickRatioAtr": "0.543782",
+          "next5BarDropPct": "0.083529"
+        },
+        {
+          "date": "2026-07-13",
+          "high": "0.03504",
+          "close": "0.03164",
+          "wickRatioAtr": "0.092162",
+          "next5BarDropPct": "0.186073"
+        },
+        {
+          "date": "2026-07-14",
+          "high": "0.03278",
+          "close": "0.03073",
+          "wickRatioAtr": "0.059522",
+          "next5BarDropPct": "0.175107"
+        },
+        {
+          "date": "2026-07-15",
+          "high": "0.03164",
+          "close": "0.02973",
+          "wickRatioAtr": "0.059383",
+          "next5BarDropPct": "0.145386"
+        },
+        {
+          "date": "2026-07-17",
+          "high": "0.03657",
+          "close": "0.02897",
+          "wickRatioAtr": "0.265269",
+          "next5BarDropPct": "0.278917"
+        },
+        {
+          "date": "2026-07-18",
+          "high": "0.03073",
+          "close": "0.02911",
+          "wickRatioAtr": "0.060551",
+          "next5BarDropPct": "0.141881"
+        },
+        {
+          "date": "2026-07-19",
+          "high": "0.03053",
+          "close": "0.02809",
+          "wickRatioAtr": "0.097240",
+          "next5BarDropPct": "0.136259"
+        },
+        {
+          "date": "2026-07-20",
+          "high": "0.02933",
+          "close": "0.0287",
+          "wickRatioAtr": "0.026856",
+          "next5BarDropPct": "0.100921"
+        },
+        {
+          "date": "2026-07-21",
+          "high": "0.02894",
+          "close": "0.02823",
+          "wickRatioAtr": "0.032443",
+          "next5BarDropPct": "0.088804"
+        },
+        {
+          "date": "2026-07-22",
+          "high": "0.0289",
+          "close": "0.02881",
+          "wickRatioAtr": "0.004390",
+          "next5BarDropPct": "0.213495"
+        },
+        {
+          "date": "2026-07-23",
+          "high": "0.0306",
+          "close": "0.02731",
+          "wickRatioAtr": "0.170631",
+          "next5BarDropPct": "0.257190"
+        },
+        {
+          "date": "2026-07-24",
+          "high": "0.03024",
+          "close": "0.02853",
+          "wickRatioAtr": "0.094353",
+          "next5BarDropPct": "0.248347"
+        },
+        {
+          "date": "2026-07-25",
+          "high": "0.02937",
+          "close": "0.02805",
+          "wickRatioAtr": "0.077858",
+          "next5BarDropPct": "0.226081"
+        },
+        {
+          "date": "2026-07-26",
+          "high": "0.02965",
+          "close": "0.02897",
+          "wickRatioAtr": "0.042717",
+          "next5BarDropPct": "0.233390"
+        },
+        {
+          "date": "2026-07-27",
+          "high": "0.02983",
+          "close": "0.02337",
+          "wickRatioAtr": "0.422534",
+          "next5BarDropPct": "0.238015"
+        },
+        {
+          "date": "2026-08-02",
+          "high": "0.03097",
+          "close": "0.02917",
+          "wickRatioAtr": "0.166119",
+          "next5BarDropPct": "0.181143"
+        },
+        {
+          "date": "2026-10-10",
+          "high": "0.0361",
+          "close": "0.03454",
+          "wickRatioAtr": "0.347260",
+          "next5BarDropPct": "0.247091"
+        },
+        {
+          "date": "2026-10-12",
+          "high": "0.03468",
+          "close": "0.03252",
+          "wickRatioAtr": "0.523273",
+          "next5BarDropPct": "0.216263"
+        },
+        {
+          "date": "2026-10-13",
+          "high": "0.03416",
+          "close": "0.03225",
+          "wickRatioAtr": "0.469269",
+          "next5BarDropPct": "0.232728"
+        },
+        {
+          "date": "2026-10-14",
+          "high": "0.03241",
+          "close": "0.03126",
+          "wickRatioAtr": "0.291339",
+          "next5BarDropPct": "0.191299"
+        },
+        {
+          "date": "2026-10-20",
+          "high": "0.03276",
+          "close": "0.03256",
+          "wickRatioAtr": "0.056844",
+          "next5BarDropPct": "0.121795"
+        },
+        {
+          "date": "2026-10-22",
+          "high": "0.03431",
+          "close": "0.03001",
+          "wickRatioAtr": "1.187878",
+          "next5BarDropPct": "0.143107"
+        },
+        {
+          "date": "2026-10-23",
+          "high": "0.03547",
+          "close": "0.03209",
+          "wickRatioAtr": "0.894709",
+          "next5BarDropPct": "0.164364"
+        },
+        {
+          "date": "2026-10-29",
+          "high": "0.03638",
+          "close": "0.03205",
+          "wickRatioAtr": "1.169682",
+          "next5BarDropPct": "0.203958"
+        },
+        {
+          "date": "2026-10-30",
+          "high": "0.03259",
+          "close": "0.03177",
+          "wickRatioAtr": "0.227849",
+          "next5BarDropPct": "0.160172"
+        },
+        {
+          "date": "2026-10-31",
+          "high": "0.03205",
+          "close": "0.03076",
+          "wickRatioAtr": "0.375036",
+          "next5BarDropPct": "0.199064"
+        },
+        {
+          "date": "2026-11-20",
+          "high": "0.03477",
+          "close": "0.02913",
+          "wickRatioAtr": "1.254703",
+          "next5BarDropPct": "0.240150"
+        },
+        {
+          "date": "2026-12-01",
+          "high": "0.03441",
+          "close": "0.03242",
+          "wickRatioAtr": "0.376275",
+          "next5BarDropPct": "0.461784"
+        },
+        {
+          "date": "2026-12-02",
+          "high": "0.03343",
+          "close": "0.03234",
+          "wickRatioAtr": "0.218115",
+          "next5BarDropPct": "0.446007"
+        },
+        {
+          "date": "2026-12-03",
+          "high": "0.03252",
+          "close": "0.02957",
+          "wickRatioAtr": "0.599197",
+          "next5BarDropPct": "0.430504"
+        }
+      ]
+    }
+  ],
+  "retest": [],
+  "belowThreshold": [
+    {
+      "id": "badecfb384ef978f",
+      "fingerprint": "SKYAIUSDT|1d|b11",
+      "status": "VALID",
+      "representativePrice": "0.47911",
+      "zoneLower": "0.47911",
+      "zoneUpper": "0.47911",
+      "score": 65,
+      "scoreBreakdown": {
+        "touches": 16,
+        "independence": 4,
+        "rejection": 20,
+        "recency": 2,
+        "significance": 13,
+        "intact": 10,
+        "overhead": 0,
+        "total": 65
+      },
+      "touchCount": 2,
+      "independentTouches": 2,
+      "distanceAbs": "0.40979",
+      "distancePct": "591.156953",
+      "firstDetectedAt": "2026-05-14",
+      "lastTouchAt": "2026-06-17",
+      "swingHighs": [
+        {
+          "date": "2026-06-17",
+          "high": "0.4791100",
+          "close": "0.3372400"
+        }
+      ],
+      "touches": [
+        {
+          "date": "2026-05-14",
+          "high": "0.48563",
+          "close": "0.37436",
+          "wickRatioAtr": "0.840623",
+          "next5BarDropPct": "0.445771"
+        },
+        {
+          "date": "2026-06-17",
+          "high": "0.47911",
+          "close": "0.33724",
+          "wickRatioAtr": "1.564785",
+          "next5BarDropPct": "0.316545"
+        }
+      ]
+    },
+    {
+      "id": "7df69341fa46cfa3",
+      "fingerprint": "SKYAIUSDT|1d|b3",
+      "status": "INVALIDATED",
+      "representativePrice": "0.0306",
+      "zoneLower": "0.0306",
+      "zoneUpper": "0.0306",
+      "score": 59,
+      "scoreBreakdown": {
+        "touches": 20,
+        "independence": 8,
+        "rejection": 16,
+        "recency": 13,
+        "significance": 2,
+        "intact": 0,
+        "overhead": 0,
+        "total": 59
+      },
+      "touchCount": 22,
+      "independentTouches": 3,
+      "distanceAbs": "-0.03872",
+      "distancePct": "-55.856896",
+      "firstDetectedAt": "2026-07-15",
+      "lastTouchAt": "2026-12-06",
+      "swingHighs": [
+        {
+          "date": "2026-07-23",
+          "high": "0.0306000",
+          "close": "0.0273100"
+        }
+      ],
+      "touches": [
+        {
+          "date": "2026-07-15",
+          "high": "0.03164",
+          "close": "0.02973",
+          "wickRatioAtr": "0.059383",
+          "next5BarDropPct": "0.145386"
+        },
+        {
+          "date": "2026-07-17",
+          "high": "0.03657",
+          "close": "0.02897",
+          "wickRatioAtr": "0.265269",
+          "next5BarDropPct": "0.278917"
+        },
+        {
+          "date": "2026-07-18",
+          "high": "0.03073",
+          "close": "0.02911",
+          "wickRatioAtr": "0.060551",
+          "next5BarDropPct": "0.141881"
+        },
+        {
+          "date": "2026-07-19",
+          "high": "0.03053",
+          "close": "0.02809",
+          "wickRatioAtr": "0.097240",
+          "next5BarDropPct": "0.136259"
+        },
+        {
+          "date": "2026-07-20",
+          "high": "0.02933",
+          "close": "0.0287",
+          "wickRatioAtr": "0.026856",
+          "next5BarDropPct": "0.100921"
+        },
+        {
+          "date": "2026-07-21",
+          "high": "0.02894",
+          "close": "0.02823",
+          "wickRatioAtr": "0.032443",
+          "next5BarDropPct": "0.088804"
+        },
+        {
+          "date": "2026-07-22",
+          "high": "0.0289",
+          "close": "0.02881",
+          "wickRatioAtr": "0.004390",
+          "next5BarDropPct": "0.213495"
+        },
+        {
+          "date": "2026-07-23",
+          "high": "0.0306",
+          "close": "0.02731",
+          "wickRatioAtr": "0.170631",
+          "next5BarDropPct": "0.257190"
+        },
+        {
+          "date": "2026-07-24",
+          "high": "0.03024",
+          "close": "0.02853",
+          "wickRatioAtr": "0.094353",
+          "next5BarDropPct": "0.248347"
+        },
+        {
+          "date": "2026-07-25",
+          "high": "0.02937",
+          "close": "0.02805",
+          "wickRatioAtr": "0.077858",
+          "next5BarDropPct": "0.226081"
+        },
+        {
+          "date": "2026-07-26",
+          "high": "0.02965",
+          "close": "0.02897",
+          "wickRatioAtr": "0.042717",
+          "next5BarDropPct": "0.233390"
+        },
+        {
+          "date": "2026-07-27",
+          "high": "0.02983",
+          "close": "0.02337",
+          "wickRatioAtr": "0.422534",
+          "next5BarDropPct": "0.238015"
+        },
+        {
+          "date": "2026-08-02",
+          "high": "0.03097",
+          "close": "0.02917",
+          "wickRatioAtr": "0.166119",
+          "next5BarDropPct": "0.181143"
+        },
+        {
+          "date": "2026-10-15",
+          "high": "0.03156",
+          "close": "0.03054",
+          "wickRatioAtr": "0.256397",
+          "next5BarDropPct": "0.169518"
+        },
+        {
+          "date": "2026-10-16",
+          "high": "0.03098",
+          "close": "0.0303",
+          "wickRatioAtr": "0.179974",
+          "next5BarDropPct": "0.153970"
+        },
+        {
+          "date": "2026-10-17",
+          "high": "0.03049",
+          "close": "0.02999",
+          "wickRatioAtr": "0.139336",
+          "next5BarDropPct": "0.140374"
+        },
+        {
+          "date": "2026-10-18",
+          "high": "0.03024",
+          "close": "0.02856",
+          "wickRatioAtr": "0.464090",
+          "next5BarDropPct": "0.133267"
+        },
+        {
+          "date": "2026-10-19",
+          "high": "0.0299",
+          "close": "0.02927",
+          "wickRatioAtr": "0.180924",
+          "next5BarDropPct": "0.056522"
+        },
+        {
+          "date": "2026-11-03",
+          "high": "0.03004",
+          "close": "0.02936",
+          "wickRatioAtr": "0.220048",
+          "next5BarDropPct": "0.145473"
+        },
+        {
+          "date": "2026-11-04",
+          "high": "0.03045",
+          "close": "0.0291",
+          "wickRatioAtr": "0.436964",
+          "next5BarDropPct": "0.156979"
+        },
+        {
+          "date": "2026-12-04",
+          "high": "0.03005",
+          "close": "0.02227",
+          "wickRatioAtr": "1.442031",
+          "next5BarDropPct": "0.383694"
+        },
+        {
+          "date": "2026-12-06",
+          "high": "0.03033",
+          "close": "0.02883",
+          "wickRatioAtr": "0.277020",
+          "next5BarDropPct": "0.266073"
+        }
+      ]
+    }
+  ],
+  "excluded": [],
+  "swingHighs": [
+    {
+      "date": "2025-12-20",
+      "high": "0.0327500",
+      "close": "0.0319700"
+    },
+    {
+      "date": "2025-12-28",
+      "high": "0.0390000",
+      "close": "0.0366600"
+    },
+    {
+      "date": "2026-01-07",
+      "high": "0.0411500",
+      "close": "0.0399700"
+    },
+    {
+      "date": "2026-01-19",
+      "high": "0.0484200",
+      "close": "0.0462300"
+    },
+    {
+      "date": "2026-02-03",
+      "high": "0.0446900",
+      "close": "0.0394900"
+    },
+    {
+      "date": "2026-02-14",
+      "high": "0.0402400",
+      "close": "0.0391100"
+    },
+    {
+      "date": "2026-02-28",
+      "high": "0.0625500",
+      "close": "0.0581000"
+    },
+    {
+      "date": "2026-03-10",
+      "high": "0.0459700",
+      "close": "0.0433700"
+    },
+    {
+      "date": "2026-03-17",
+      "high": "0.0516800",
+      "close": "0.0468500"
+    },
+    {
+      "date": "2026-03-27",
+      "high": "0.0708100",
+      "close": "0.0635600"
+    },
+    {
+      "date": "2026-04-04",
+      "high": "0.0888800",
+      "close": "0.0786700"
+    },
+    {
+      "date": "2026-04-11",
+      "high": "0.1410000",
+      "close": "0.1147500"
+    },
+    {
+      "date": "2026-04-16",
+      "high": "0.1960000",
+      "close": "0.1609000"
+    },
+    {
+      "date": "2026-04-23",
+      "high": "0.2604500",
+      "close": "0.2178100"
+    },
+    {
+      "date": "2026-05-06",
+      "high": "0.8666900",
+      "close": "0.7076600"
+    },
+    {
+      "date": "2026-05-20",
+      "high": "0.3825000",
+      "close": "0.3239400"
+    },
+    {
+      "date": "2026-05-25",
+      "high": "0.3481700",
+      "close": "0.2754900"
+    },
+    {
+      "date": "2026-06-02",
+      "high": "0.3199900",
+      "close": "0.1523600"
+    },
+    {
+      "date": "2026-06-07",
+      "high": "0.3831700",
+      "close": "0.2247600"
+    },
+    {
+      "date": "2026-06-17",
+      "high": "0.4791100",
+      "close": "0.3372400"
+    },
+    {
+      "date": "2026-06-22",
+      "high": "0.3994900",
+      "close": "0.3310800"
+    },
+    {
+      "date": "2026-06-27",
+      "high": "0.3870000",
+      "close": "0.2552200"
+    },
+    {
+      "date": "2026-07-17",
+      "high": "0.0365700",
+      "close": "0.0289700"
+    },
+    {
+      "date": "2026-07-23",
+      "high": "0.0306000",
+      "close": "0.0273100"
+    },
+    {
+      "date": "2026-08-09",
+      "high": "0.1431400",
+      "close": "0.0985600"
+    },
+    {
+      "date": "2026-08-17",
+      "high": "0.0835900",
+      "close": "0.0759000"
+    },
+    {
+      "date": "2026-08-22",
+      "high": "0.0872400",
+      "close": "0.0679000"
+    },
+    {
+      "date": "2026-09-03",
+      "high": "0.0620000",
+      "close": "0.0582700"
+    },
+    {
+      "date": "2026-09-17",
+      "high": "0.0630000",
+      "close": "0.0513900"
+    },
+    {
+      "date": "2026-09-23",
+      "high": "0.0528100",
+      "close": "0.0463800"
+    },
+    {
+      "date": "2026-10-10",
+      "high": "0.0361000",
+      "close": "0.0345400"
+    },
+    {
+      "date": "2026-10-25",
+      "high": "0.0398500",
+      "close": "0.0340300"
+    },
+    {
+      "date": "2026-11-08",
+      "high": "0.0410800",
+      "close": "0.0357500"
+    },
+    {
+      "date": "2026-11-15",
+      "high": "0.0426200",
+      "close": "0.0379400"
+    },
+    {
+      "date": "2026-11-25",
+      "high": "0.0454200",
+      "close": "0.0336400"
+    },
+    {
+      "date": "2026-12-11",
+      "high": "0.0648100",
+      "close": "0.0618100"
+    }
+  ]
+}

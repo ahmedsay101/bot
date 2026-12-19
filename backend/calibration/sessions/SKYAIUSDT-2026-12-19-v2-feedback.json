@@ -1,0 +1,37 @@
+{
+  "sessionKind": "feedback_iteration",
+  "symbol": "SKYAIUSDT",
+  "algorithmVersionBefore": "drs-resistance-v1",
+  "algorithmVersionAfter": "drs-resistance-v2",
+  "analystReferenceLevels": [
+    { "price": "0.086", "note": "critical resistance identified by analyst" },
+    { "price": "0.143", "note": "critical resistance identified by analyst" }
+  ],
+  "discrepancy": {
+    "v1": "No VALID critical levels. 0.08359/0.08724/0.08888 and 0.141/0.14314 were 3/3 swing highs but failed minTouches=2 because 0.2% clustering did not merge them. A prior rally through 0.87 marked those shelves INVALIDATED/RETEST so they could not be SHORT resistance.",
+    "generalWeaknesses": [
+      "cluster percent floor 0.2% too tight for horizontal shelves",
+      "breakout invalidation never recycled after price returned below",
+      "linear 365d range significance crushed by a blow-off ATH",
+      "recency half-life 60d zeroed August structure by December",
+      "2-touch shelves scored 12/28, too weak for minScore 75"
+    ]
+  },
+  "implementedRules": {
+    "hardcodedPrices": false,
+    "minScore": 75,
+    "minTouches": 2,
+    "clusterAtrMult": 1,
+    "clusterPctFloor": 0.06,
+    "clusterPctCap": 0.1,
+    "recencyHalfLifeDays": 90,
+    "failedBreakoutRecycle": "laterBelow => VALID",
+    "significance": "log-price range",
+    "twoTouchCredit": 16,
+    "overheadBonus": "VALID and 1.08x-3x current price => 18; 3x-5x => 10"
+  },
+  "updatedMatch": {
+    "0.086": { "zone": "0.08359-0.08888", "representative": "0.08724", "score": 98, "status": "VALID" },
+    "0.143": { "zone": "0.141-0.14314", "representative": "0.14207", "score": 87, "status": "VALID" }
+  }
+}

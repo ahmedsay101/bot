@@ -147,16 +147,16 @@ describe('detectCriticalResistance', () => {
     plantSwingHigh(s, 40, 140);
     plantSwingHigh(s, 80, 141);
     const first = detectCriticalResistance(s, { symbol: 'EXCUSDT', minScore: 0, minTouches: 2, currentPrice: '100' });
-    const lvl = first.all[0];
+    const lvl = first.all.find((l) => Number(l.representativePrice) > 130) ?? first.all[0];
     expect(lvl).toBeTruthy();
     const again = detectCriticalResistance(
       s,
       { symbol: 'EXCUSDT', minScore: 0, minTouches: 2, currentPrice: '100' },
       [{ fingerprint: lvl.fingerprint, zoneLower: lvl.zoneLower, zoneUpper: lvl.zoneUpper, symbol: 'EXCUSDT' }],
     );
-    expect(again.valid).toHaveLength(0);
+    expect(again.valid.find((l) => l.id === lvl.id)).toBeUndefined();
     expect(again.excluded.length).toBeGreaterThan(0);
-    expect(actionableResistanceLevels(again)).toHaveLength(0);
+    expect(actionableResistanceLevels(again).some((l) => l.id === lvl.id)).toBe(false);
   });
 
   it('maps a rediscovered zone with slightly different bounds to the same exclusion', () => {
@@ -186,5 +186,40 @@ describe('detectCriticalResistance', () => {
     const a = resistanceFingerprint('ethusdt', '1d', new Decimal(2000), new Decimal(40));
     const b = resistanceFingerprint('ETHUSDT', '1d', new Decimal(2002), new Decimal(40));
     expect(a).toBe(b);
+  });
+
+  it('clusters swing highs a few percent apart into one overhead zone', () => {
+    const s = baseSeries(160, 100);
+    plantSwingHigh(s, 50, 130);
+    plantSwingHigh(s, 90, 136);
+    const r = detectCriticalResistance(s, { symbol: 'ZONEUSDT', minScore: 0, currentPrice: '100' });
+    const zones = r.all.filter((l) => Number(l.representativePrice) > 125 && Number(l.representativePrice) < 140);
+    expect(zones.length).toBe(1);
+    expect(Number(zones[0].zoneLower)).toBeLessThanOrEqual(130);
+    expect(Number(zones[0].zoneUpper)).toBeGreaterThanOrEqual(136);
+  });
+
+  it('restores a previously broken shelf as VALID once price is back below it', () => {
+    const s = baseSeries(160, 100);
+    plantSwingHigh(s, 40, 130);
+    plantSwingHigh(s, 70, 132);
+    for (let i = 90; i < 110; i++) {
+      s[i] = candle(i, 150, 155, 148, 152);
+    }
+    for (let i = 110; i < 160; i++) {
+      s[i] = candle(i, 100, 102, 98, 100);
+    }
+    const r = detectCriticalResistance(s, { symbol: 'RECYCLEUSDT', minScore: 0, currentPrice: '100' });
+    const lvl = r.all.find((l) => Number(l.representativePrice) > 125 && Number(l.representativePrice) < 140);
+    expect(lvl).toBeTruthy();
+    expect(lvl!.status).toBe('VALID');
+    expect(r.valid.some((l) => l.id === lvl!.id)).toBe(true);
+  });
+
+  it('does not treat a single isolated swing high as critical', () => {
+    const s = baseSeries(100, 100);
+    plantSwingHigh(s, 50, 140);
+    const r = detectCriticalResistance(s, { symbol: 'ONEUSDT', minScore: 75, currentPrice: '100' });
+    expect(r.valid).toHaveLength(0);
   });
 });

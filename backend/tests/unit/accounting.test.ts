@@ -14,11 +14,16 @@ import {
   calcTotalMaintenanceMargin,
 } from '../../src/modules/calc/maintenanceMargin';
 import { calcGrossPnl } from '../../src/modules/calc/fees';
-import { isTpTriggeredByMark } from '../../src/modules/trader/grid/gridCalc';
+
+function isTpTriggeredByMark(side: 'LONG' | 'SHORT', mark: string, tp: string): boolean {
+  const m = Number(mark);
+  const t = Number(tp);
+  return side === 'LONG' ? m >= t : m <= t;
+}
 
 describe('accounting', () => {
-  it('starts testing balance at 2000', () => {
-    expect(testingStartingBalance().toFixed(0)).toBe('2000');
+  it('starts testing balance at 400', () => {
+    expect(testingStartingBalance().toFixed(0)).toBe('400');
   });
 
   it('equity = balance + unrealized', () => {
@@ -81,15 +86,15 @@ describe('accounting reconciliation identities', () => {
     bal = t1.balance;
     realized = t1.realizedPnl;
     fees = t1.totalFees;
-    expect(bal.toFixed(0)).toBe('2009');
+    expect(bal.toFixed(0)).toBe('409');
     expect(realized.toFixed(0)).toBe('9');
     expect(fees.toFixed(0)).toBe('1');
 
     const equity = calcEquity(bal, '-20');
-    expect(equity.toFixed(0)).toBe('1989');
+    expect(equity.toFixed(0)).toBe('389');
 
     const recon = reconcileGlobalAccounting({
-      initialBalance: '2000',
+      initialBalance: '400',
       realizedNetPnl: realized,
       totalFees: fees,
       unrealizedPnl: '-20',

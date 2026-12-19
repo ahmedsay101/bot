@@ -1,6 +1,6 @@
 import type { Candle } from '../trend/trendCalc';
 
-export const RESISTANCE_ALGORITHM_VERSION = 'drs-resistance-v1';
+export const RESISTANCE_ALGORITHM_VERSION = 'drs-resistance-v2';
 
 export type ResistanceStatus =
   | 'VALID'
@@ -17,6 +17,9 @@ export interface ResistanceDetectParams {
   swingRight?: number;
   atrPeriod?: number;
   atrTolerance?: number;
+  clusterAtrMult?: number;
+  clusterPctFloor?: number;
+  clusterPctCap?: number;
   minTouches?: number;
   minScore?: number;
   maxLevels?: number;
@@ -50,6 +53,7 @@ export interface ResistanceScoreBreakdown {
   recency: number;
   significance: number;
   intact: number;
+  overhead: number;
   total: number;
 }
 

@@ -4,8 +4,9 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { Layout } from './components/layout/Layout';
-import { DashboardPage } from './pages/DashboardPage';
 import { DrsPage } from './pages/DrsPage';
+import { LogsPage } from './pages/LogsPage';
+import { SystemHealthPage } from './pages/SystemHealthPage';
 import { useWebSocket } from './services/websocket';
 
 const queryClient = new QueryClient({
@@ -41,8 +42,10 @@ function AppContent(): React.ReactElement {
   return (
     <Layout>
       <Routes>
-        <Route path="/" element={<DashboardPage />} />
-        <Route path="/resistance" element={<DrsPage />} />
+        <Route path="/" element={<DrsPage />} />
+        <Route path="/resistance" element={<Navigate to="/" replace />} />
+        <Route path="/logs" element={<LogsPage />} />
+        <Route path="/health" element={<SystemHealthPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Layout>
